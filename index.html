@@ -1762,7 +1762,16 @@
       }
 
       function sanitizeFilename(file) {
-        const rawName = (file && file.name ? file.name : "image").toLowerCase();
+        const mimeMap = {
+          "image/jpeg": ".jpg",
+          "image/jpg": ".jpg",
+          "image/png": ".png",
+          "image/webp": ".webp",
+          "image/gif": ".gif"
+        };
+        const validExts = [".jpg", ".jpeg", ".png", ".webp", ".gif"];
+
+        const rawName = String(file && file.name ? file.name : "note-image").trim().toLowerCase();
         const dotIdx = rawName.lastIndexOf(".");
         let base = dotIdx > 0 ? rawName.slice(0, dotIdx) : rawName;
         let ext = dotIdx > 0 ? rawName.slice(dotIdx) : "";
@@ -1773,16 +1782,26 @@
           .replace(/^-|-$/g, "") || "note-image";
 
         ext = ext.replace(/[^a-z0-9.]/g, "");
-        if (!ext || ext === ".") {
-          const mimeMap = {
-            "image/jpeg": ".jpg",
-            "image/png": ".png",
-            "image/webp": ".webp",
-            "image/gif": ".gif"
-          };
-          ext = mimeMap[file.type] || ".png";
+        if (!validExts.includes(ext)) {
+          const mimeType = String(file && file.type ? file.type : "").toLowerCase();
+          ext = mimeMap[mimeType] || (ext.length > 1 ? ext : ".jpg");
         }
         return `${base}${ext}`;
+      }
+
+      function normalizeRepoPath(inputPath, fallbackFile) {
+        let cleaned = String(inputPath || "")
+          .trim()
+          .replace(/\\/g, "/")
+          .replace(/^(\.\/)+/, "")
+          .replace(/^\/+/, "");
+
+        if (!cleaned) {
+          cleaned = `notes/${Date.now()}-${sanitizeFilename(fallbackFile)}`;
+        } else if (!cleaned.startsWith("notes/")) {
+          cleaned = `notes/${cleaned.replace(/^notes\/+/, "")}`;
+        }
+        return cleaned;
       }
 
       function clearSelectedImage(keepPathInput) {
@@ -1814,7 +1833,9 @@
         const file = noteImageInput.files && noteImageInput.files[0];
         if (!file) return;
 
-        if (!file.type.startsWith("image/")) {
+        const isImageMime = file.type && file.type.startsWith("image/");
+        const hasImageExt = isImagePath(file.name);
+        if (!isImageMime && !hasImageExt) {
           setUploadStatus("Please select a valid image file.", "error");
           noteImageInput.value = "";
           return;
@@ -1824,6 +1845,7 @@
           URL.revokeObjectURL(selectedImagePreviewUrl);
         }
 
+        // Store the File object reliably
         selectedImageFile = file;
         selectedImagePreviewUrl = URL.createObjectURL(file);
 
@@ -1840,25 +1862,85 @@
         setUploadStatus("Ready to upload to GitHub (notes/).", "");
       });
 
-      function fileToBase64(file) {
+      function arrayBufferToBase64(buffer) {
+        const bytes = new Uint8Array(buffer);
+        const chunkSize = 0x8000;
+        let binary = "";
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          const chunk = bytes.subarray(i, i + chunkSize);
+          binary += String.fromCharCode.apply(null, chunk);
+        }
+        return btoa(binary);
+      }
+
+      async function fileToBase64(file) {
+        if (!file) {
+          throw new Error("No image file selected.");
+        }
+        if (file.size === 0) {
+          throw new Error("Selected image file is empty (0 bytes).");
+        }
+
+        // Primary: modern Promise-based file.arrayBuffer()
+        if (typeof file.arrayBuffer === "function") {
+          try {
+            const buffer = await file.arrayBuffer();
+            return arrayBufferToBase64(buffer);
+          } catch (abErr) {
+            console.warn("file.arrayBuffer() failed, attempting FileReader fallback:", abErr);
+          }
+        }
+
+        // Fallback: FileReader
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => {
-            const result = String(reader.result || "");
-            const commaIdx = result.indexOf(",");
-            if (commaIdx === -1) {
-              reject(new Error("Failed to read file as Base64."));
-              return;
+            try {
+              if (reader.result instanceof ArrayBuffer) {
+                resolve(arrayBufferToBase64(reader.result));
+                return;
+              }
+              const resultStr = String(reader.result || "");
+              const commaIdx = resultStr.indexOf(",");
+              if (commaIdx === -1) {
+                reject(new Error("Failed to parse Base64 data from FileReader."));
+                return;
+              }
+              resolve(resultStr.slice(commaIdx + 1));
+            } catch (convErr) {
+              reject(convErr);
             }
-            resolve(result.slice(commaIdx + 1));
           };
-          reader.onerror = () => reject(new Error("File reading failed."));
-          reader.readAsDataURL(file);
+          reader.onerror = () => {
+            const detail = reader.error && reader.error.message ? reader.error.message : "Could not read file.";
+            reject(new Error(`File reading failed (${detail})`));
+          };
+          if (typeof reader.readAsArrayBuffer === "function") {
+            reader.readAsArrayBuffer(file);
+          } else {
+            reader.readAsDataURL(file);
+          }
         });
       }
 
+      async function githubPutFile(apiUrl, token, payload) {
+        const response = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            "Accept": "application/vnd.github+json",
+            "Authorization": `Bearer ${token}`,
+            "Content-Type": "application/json",
+            "X-GitHub-Api-Version": "2022-11-28"
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json().catch(() => ({}));
+        return { response, data };
+      }
+
       uploadGithubBtn.addEventListener("click", async () => {
-        if (!selectedImageFile) {
+        const activeFile = selectedImageFile || (noteImageInput.files && noteImageInput.files[0]);
+        if (!activeFile) {
           setUploadStatus("Please select an image first.", "error");
           return;
         }
@@ -1867,7 +1949,7 @@
         if (typedToken) {
           localStorage.setItem(STORAGE_GH_TOKEN, typedToken);
         }
-        const token = localStorage.getItem(STORAGE_GH_TOKEN) || "";
+        const token = (localStorage.getItem(STORAGE_GH_TOKEN) || "").trim();
         if (!token) {
           document.getElementById("ghSettingsDetails").open = true;
           setUploadStatus("Missing GitHub token. Enter your Fine-grained PAT in GitHub Upload Settings.", "error");
@@ -1875,15 +1957,9 @@
           return;
         }
 
-        // Normalize target path inside notes/
-        let repoPath = subUrlInput.value.trim().replace(/^\.?\//, "");
-        if (!repoPath) {
-          repoPath = `notes/${Date.now()}-${sanitizeFilename(selectedImageFile)}`;
-          subUrlInput.value = `./${repoPath}`;
-        } else if (!repoPath.startsWith("notes/")) {
-          repoPath = `notes/${repoPath.replace(/^notes\//, "")}`;
-          subUrlInput.value = `./${repoPath}`;
-        }
+        const repoPath = normalizeRepoPath(subUrlInput.value, activeFile);
+        subUrlInput.value = `./${repoPath}`;
+        imagePreviewPath.textContent = `Path: ./${repoPath}`;
 
         const encodedPath = repoPath
           .split("/")
@@ -1897,32 +1973,51 @@
         setUploadStatus("Uploading...", "loading");
 
         try {
-          const base64Content = await fileToBase64(selectedImageFile);
-          const response = await fetch(apiUrl, {
-            method: "PUT",
-            headers: {
-              "Accept": "application/vnd.github+json",
-              "Authorization": `Bearer ${token}`,
-              "Content-Type": "application/json",
-              "X-GitHub-Api-Version": "2022-11-28"
-            },
-            body: JSON.stringify({
-              message: `Upload note image ${repoPath}`,
-              content: base64Content,
-              branch: GITHUB_BRANCH
-            })
+          const base64Content = await fileToBase64(activeFile);
+
+          let { response, data } = await githubPutFile(apiUrl, token, {
+            message: `Upload note image ${repoPath}`,
+            content: base64Content,
+            branch: GITHUB_BRANCH
           });
 
-          const data = await response.json().catch(() => ({}));
+          // Handle existing file conflict (409 / 422 missing/mismatched SHA)
+          if (!response.ok && (response.status === 409 || response.status === 422)) {
+            const checkResp = await fetch(`${apiUrl}?ref=${encodeURIComponent(GITHUB_BRANCH)}`, {
+              method: "GET",
+              headers: {
+                "Accept": "application/vnd.github+json",
+                "Authorization": `Bearer ${token}`,
+                "X-GitHub-Api-Version": "2022-11-28"
+              }
+            });
+            const existingData = await checkResp.json().catch(() => ({}));
+
+            if (checkResp.ok && existingData && existingData.sha) {
+              const retry = await githubPutFile(apiUrl, token, {
+                message: `Update note image ${repoPath}`,
+                content: base64Content,
+                branch: GITHUB_BRANCH,
+                sha: existingData.sha
+              });
+              response = retry.response;
+              data = retry.data;
+            } else {
+              const baseMsg = data && data.message ? data.message : response.statusText || "Conflict / Unprocessable Entity";
+              throw new Error(`HTTP ${response.status}: File may already exist at ${repoPath} (${baseMsg})`);
+            }
+          }
+
           if (!response.ok) {
-            const errMsg = data && data.message ? data.message : `HTTP ${response.status} ${response.statusText}`;
-            throw new Error(errMsg);
+            const errMsg = data && data.message ? data.message : response.statusText || "Request failed";
+            throw new Error(`HTTP ${response.status}: ${errMsg}`);
           }
 
           setUploadStatus(`Uploaded successfully to ${repoPath}`, "success");
           showToast("Image uploaded to GitHub!");
         } catch (err) {
-          setUploadStatus(`Upload failed: ${err && err.message ? err.message : String(err)}`, "error");
+          const message = err && err.message ? err.message : String(err);
+          setUploadStatus(`Upload failed: ${message}`, "error");
         } finally {
           uploadGithubBtn.disabled = false;
         }
