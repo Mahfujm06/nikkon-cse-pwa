@@ -1,0 +1,203 @@
+{
+  "appName": "NiKKON",
+  "updatedAt": "2026-12-28",
+  "semesters": {
+    "1st": {
+      "subjects": [
+        {
+          "id": "1st-spl",
+          "title": "SPL",
+          "code": "CSE-1101 • Structured Programming Language",
+          "notes": "C Programming fundamentals: variables, conditionals, loops, arrays, strings, recursion, pointers, structures, and file handling.",
+          "noteUrl": "./notes/1st-spl.html"
+        },
+        {
+          "id": "1st-eec",
+          "title": "EEC",
+          "code": "EEE-1103 • Electrical & Electronic Circuits",
+          "notes": "DC/AC circuit analysis, Ohm's Law, KVL, KCL, mesh/nodal analysis, Thevenin & Norton theorems, PN junction diodes, and BJT basics.",
+          "noteUrl": "./notes/1st-eec.html"
+        },
+        {
+          "id": "1st-physics",
+          "title": "Physics",
+          "code": "PHY-1105 • Engineering Physics",
+          "notes": "Simple harmonic motion, wave optics (interference, diffraction, polarization), photoelectric effect, and semiconductor physics.",
+          "noteUrl": "./notes/1st-physics.html"
+        },
+        {
+          "id": "1st-calculus",
+          "title": "Calculus",
+          "code": "MAT-1107 • Differential & Integral Calculus",
+          "notes": "Limits, continuity, differentiation rules, maxima/minima, Maclaurin & Taylor series, definite integrals, and area under curves.",
+          "noteUrl": "./notes/1st-calculus.html"
+        },
+        {
+          "id": "1st-english",
+          "title": "English",
+          "code": "ENG-1109 • Technical & Communicative English",
+          "notes": "Technical writing, formal emails & lab reports, sentence structure, reading comprehension, and technical presentations.",
+          "noteUrl": "./notes/1st-english.html"
+        }
+      ],
+      "routine": [
+        { "day": "Sunday", "time": "09:00 AM - 10:15 AM", "subject": "SPL", "room": "CSE-101", "instructor": "CSE Faculty" },
+        { "day": "Sunday", "time": "10:30 AM - 11:45 AM", "subject": "Calculus", "room": "Room-204", "instructor": "Math Faculty" },
+        { "day": "Monday", "time": "09:00 AM - 10:15 AM", "subject": "EEC", "room": "EEE-Lab", "instructor": "EEE Faculty" },
+        { "day": "Tuesday", "time": "11:00 AM - 12:15 PM", "subject": "Physics", "room": "Phy-102", "instructor": "Physics Faculty" },
+        { "day": "Wednesday", "time": "10:30 AM - 11:45 AM", "subject": "English", "room": "Room-108", "instructor": "English Faculty" }
+      ]
+    },
+    "2nd": {
+      "subjects": [
+        {
+          "id": "2nd-ds",
+          "title": "Data Structures",
+          "code": "CSE-1201",
+          "notes": "Linked lists, stacks, queues, trees, BST, heaps, graphs, BFS/DFS, and sorting algorithms.",
+          "noteUrl": "./notes/2nd-ds.html"
+        },
+        {
+          "id": "2nd-dm",
+          "title": "Discrete Mathematics",
+          "code": "CSE-1203",
+          "notes": "Propositional logic, predicate logic, sets, relations, combinatorics, recurrence relations, and graph theory.",
+          "noteUrl": "./notes/2nd-dm.html"
+        }
+      ],
+      "routine": [
+        { "day": "Sunday", "time": "09:00 AM - 10:15 AM", "subject": "Data Structures", "room": "CSE-201", "instructor": "CSE Faculty" },
+        { "day": "Monday", "time": "10:30 AM - 11:45 AM", "subject": "Discrete Mathematics", "room": "Room-206", "instructor": "CSE Faculty" }
+      ]
+    },
+    "3rd": {
+      "subjects": [
+        {
+          "id": "3rd-oop",
+          "title": "Object Oriented Programming",
+          "code": "CSE-2101",
+          "notes": "Classes, objects, encapsulation, inheritance, polymorphism, exception handling, and Java/C++ STL.",
+          "noteUrl": "./notes/3rd-oop.html"
+        },
+        {
+          "id": "3rd-dld",
+          "title": "Digital Logic Design",
+          "code": "CSE-2103",
+          "notes": "Boolean algebra, K-maps, combinational circuits, adders, multiplexers, flip-flops, counters, and registers.",
+          "noteUrl": "./notes/3rd-dld.html"
+        }
+      ],
+      "routine": [
+        { "day": "Tuesday", "time": "09:00 AM - 10:15 AM", "subject": "Object Oriented Programming", "room": "Lab-301", "instructor": "CSE Faculty" },
+        { "day": "Wednesday", "time": "11:00 AM - 12:15 PM", "subject": "Digital Logic Design", "room": "DLD-Lab", "instructor": "CSE Faculty" }
+      ]
+    },
+    "4th": {
+      "subjects": [
+        {
+          "id": "4th-algo",
+          "title": "Algorithms",
+          "code": "CSE-2201",
+          "notes": "Asymptotic analysis, divide & conquer, greedy algorithms, dynamic programming, shortest paths, and NP-completeness.",
+          "noteUrl": "./notes/4th-algo.html"
+        },
+        {
+          "id": "4th-dbms",
+          "title": "Database Management Systems",
+          "code": "CSE-2203",
+          "notes": "ER modeling, relational algebra, SQL queries, normalization (1NF–BCNF), indexing, and ACID transactions.",
+          "noteUrl": "./notes/4th-dbms.html"
+        }
+      ],
+      "routine": [
+        { "day": "Sunday", "time": "11:00 AM - 12:15 PM", "subject": "Algorithms", "room": "CSE-302", "instructor": "CSE Faculty" },
+        { "day": "Thursday", "time": "09:00 AM - 10:15 AM", "subject": "Database Management Systems", "room": "DB-Lab", "instructor": "CSE Faculty" }
+      ]
+    },
+    "5th": {
+      "subjects": [
+        {
+          "id": "5th-os",
+          "title": "Operating Systems",
+          "code": "CSE-3101",
+          "notes": "Processes, threads, CPU scheduling, deadlocks, memory management, paging, and file systems.",
+          "noteUrl": "./notes/5th-os.html"
+        },
+        {
+          "id": "5th-cn",
+          "title": "Computer Networks",
+          "code": "CSE-3103",
+          "notes": "OSI & TCP/IP models, IPv4/IPv6 subnetting, routing protocols, TCP congestion control, DNS, and HTTP.",
+          "noteUrl": "./notes/5th-cn.html"
+        }
+      ],
+      "routine": [
+        { "day": "Monday", "time": "11:00 AM - 12:15 PM", "subject": "Operating Systems", "room": "CSE-305", "instructor": "CSE Faculty" },
+        { "day": "Wednesday", "time": "09:00 AM - 10:15 AM", "subject": "Computer Networks", "room": "Net-Lab", "instructor": "CSE Faculty" }
+      ]
+    },
+    "6th": {
+      "subjects": [
+        {
+          "id": "6th-se",
+          "title": "Software Engineering",
+          "code": "CSE-3201",
+          "notes": "SDLC models, Agile/Scrum, SRS documentation, UML diagrams, design patterns, and software testing.",
+          "noteUrl": "./notes/6th-se.html"
+        },
+        {
+          "id": "6th-toc",
+          "title": "Theory of Computation",
+          "code": "CSE-3203",
+          "notes": "DFA, NFA, regular expressions, context-free grammars, pushdown automata, and Turing machines.",
+          "noteUrl": "./notes/6th-toc.html"
+        }
+      ],
+      "routine": [
+        { "day": "Tuesday", "time": "10:30 AM - 11:45 AM", "subject": "Software Engineering", "room": "CSE-401", "instructor": "CSE Faculty" }
+      ]
+    },
+    "7th": {
+      "subjects": [
+        {
+          "id": "7th-ai",
+          "title": "Artificial Intelligence",
+          "code": "CSE-4101",
+          "notes": "Heuristic search (A*), minimax & alpha-beta pruning, knowledge representation, and machine learning basics.",
+          "noteUrl": "./notes/7th-ai.html"
+        },
+        {
+          "id": "7th-cd",
+          "title": "Compiler Design",
+          "code": "CSE-4103",
+          "notes": "Lexical analysis, LL/LR parsing, syntax-directed translation, intermediate code generation, and optimization.",
+          "noteUrl": "./notes/7th-cd.html"
+        }
+      ],
+      "routine": [
+        { "day": "Thursday", "time": "10:30 AM - 11:45 AM", "subject": "Artificial Intelligence", "room": "AI-Lab", "instructor": "CSE Faculty" }
+      ]
+    },
+    "8th": {
+      "subjects": [
+        {
+          "id": "8th-sec",
+          "title": "Cyber Security",
+          "code": "CSE-4201",
+          "notes": "Symmetric & asymmetric cryptography, hashing, TLS, web security (XSS/SQLi/CSRF), and network defense.",
+          "noteUrl": "./notes/8th-security.html"
+        },
+        {
+          "id": "8th-thesis",
+          "title": "Final Year Project / Thesis",
+          "code": "CSE-4200",
+          "notes": "Literature review, system architecture, implementation milestones, evaluation metrics, and thesis defense prep.",
+          "noteUrl": "./notes/8th-thesis.html"
+        }
+      ],
+      "routine": [
+        { "day": "Wednesday", "time": "02:00 PM - 04:00 PM", "subject": "Final Year Project / Thesis", "room": "Seminar-Hall", "instructor": "Supervisor" }
+      ]
+    }
+  }
+}

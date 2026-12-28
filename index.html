@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NiKKON — CSE Notes & Routine</title>
+  <!-- Load Tailwind CSS for responsive layout and modern styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Global font and smooth gradient background */
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(125deg, #0011ff 0%, #c800ff 55%, #ff0026 100%);
+      background-attachment: fixed;
+      color: #ffffff;
+    }
+
+    /* Vibrant RGB neon header accent for secondary pages */
+    .rgb-header {
+      background: linear-gradient(90deg, #ff3b00 0%, #0038ff 45%, #c800ff 78%, #ffffff 100%);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Red Home Screen Buttons with crisp hover/tap feedback */
+    .nikkon-red-btn {
+      background-color: #dc2626;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .nikkon-red-btn:hover {
+      background-color: #b91c1c;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .nikkon-red-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Panel transitions */
+    .panel {
+      display: none;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="pb-12">
+
+  <!-- Top Menu / Control Bar -->
+  <header class="sticky top-0 z-30 bg-black/45 backdrop-blur-md border-b border-white/15">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <h1 id="headerAppName" class="text-xl sm:text-2xl font-extrabold tracking-tight truncate">NiKKON</h1>
+        <p id="headerSemBadge" class="text-xs sm:text-sm font-semibold text-yellow-300 truncate">Active: 1st Semester</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          onclick="showPanel('offline')"
+          class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-lg border border-white/25 transition cursor-pointer"
+        >
+          Backup
+        </button>
+        <button
+          onclick="showPanel('home')"
+          class="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-lg border border-white/25 transition cursor-pointer"
+        >
+          Home
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Inline Notification / Message Box (Replaces alert/confirm) -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-xs bg-slate-900 text-white border border-white/20 px-4 py-3 rounded-xl shadow-2xl text-sm font-medium"></div>
+
+  <!-- Main Content Container -->
+  <main class="max-w-4xl mx-auto px-4 mt-6">
+
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="home" class="panel active bg-slate-900/80 border border-white/20 rounded-2xl p-5 sm:p-7 shadow-2xl backdrop-blur-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+        <div>
+          <h2 class="text-2xl font-extrabold">CSE Class Notes Home</h2>
+          <p id="homeSemStatus" class="text-sm text-white/85 mt-1">Currently Viewing: 1st Semester • Offline Ready</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-xs font-bold px-3 py-1.5 rounded-full w-fit">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Offline Mode Active
+        </span>
+      </div>
+
+      <!-- 5 Red Main Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <button onclick="showPanel('subjects')" class="nikkon-red-btn text-white font-bold text-base sm:text-lg px-5 py-6 rounded-2xl text-center cursor-pointer">
+          1. Subject List & Notes
+        </button>
+        <button onclick="showPanel('edit')" class="nikkon-red-btn text-white font-bold text-base sm:text-lg px-5 py-6 rounded-2xl text-center cursor-pointer">
+          2. Edit / Control Panel
+        </button>
+        <button onclick="showPanel('dev')" class="nikkon-red-btn text-white font-bold text-base sm:text-lg px-5 py-6 rounded-2xl text-center cursor-pointer">
+          3. Developer Info
+        </button>
+        <button onclick="showPanel('semesters')" class="nikkon-red-btn text-white font-bold text-base sm:text-lg px-5 py-6 rounded-2xl text-center cursor-pointer">
+          4. Semester (1st–8th)
+        </button>
+        <button onclick="showPanel('routine')" class="nikkon-red-btn text-white font-bold text-base sm:text-lg px-5 py-6 rounded-2xl text-center cursor-pointer sm:col-span-2 lg:col-span-1">
+          5. Class Routine
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 1. SUBJECT LIST & NOTES ==================== -->
+    <section id="subjects" class="panel bg-slate-900/80 border border-white/20 rounded-2xl p-5 sm:p-7 shadow-2xl backdrop-blur-sm">
+      <div class="rgb-header rounded-xl p-4 mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <h2 id="notesHeader" class="text-lg sm:text-xl font-extrabold text-slate-950 drop-shadow-sm">Subject Notes — 1st Semester</h2>
+        <span class="text-xs font-bold bg-slate-950/80 text-white px-3 py-1 rounded-full w-fit">IndexedDB Offline</span>
+      </div>
+
+      <div id="subjectsContainer" class="space-y-4"></div>
+
+      <div class="mt-6">
+        <button onclick="showPanel('home')" class="nikkon-red-btn text-white font-bold px-5 py-3 rounded-xl cursor-pointer">
+          ← Back to Home
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. EDIT / CONTROL PANEL ==================== -->
+    <section id="edit" class="panel bg-slate-900/80 border border-white/20 rounded-2xl p-5 sm:p-7 shadow-2xl backdrop-blur-sm">
+      <div class="rgb-header rounded-xl p-4 mb-5">
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-950">Edit & Control Panel</h2>
+      </div>
+
+      <!-- Edit App Name -->
+      <div class="bg-white rounded-xl p-4 text-slate-900 mb-4 shadow">
+        <label class="block text-sm font-bold text-slate-700 mb-2">App Name</label>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="appNameInput" type="text" placeholder="App Name (e.g. NiKKON)" class="flex-1 px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          <button onclick="saveAppName()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-5 py-2.5 rounded-lg cursor-pointer transition">
+            Save Name
+          </button>
+        </div>
+      </div>
+
+      <!-- Add / Manage Subjects -->
+      <div class="bg-white rounded-xl p-4 text-slate-900 mb-4 shadow">
+        <label class="block text-sm font-bold text-slate-700 mb-2">Add New Subject</label>
+        <div class="flex flex-col sm:flex-row gap-2 mb-4">
+          <input id="newSubjectInput" type="text" placeholder="e.g. Data Structures" class="flex-1 px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          <button onclick="addSubject()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-5 py-2.5 rounded-lg cursor-pointer transition">
+            Add Subject
+          </button>
+        </div>
+        <div class="border-t border-slate-200 pt-3">
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Manage Existing Subjects (Rename / Delete)</p>
+          <div id="manageSubjectsList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Upload Note / PDF to IndexedDB -->
+      <div class="bg-white rounded-xl p-4 text-slate-900 shadow">
+        <h3 class="text-base font-extrabold text-blue-700 mb-1">Upload Note / PDF (Offline Storage)</h3>
+        <p id="uploadSemNote" class="text-xs font-semibold text-slate-600 mb-3">Notes will be saved under: 1st Semester</p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <select id="uploadSubjectSelect" class="px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600"></select>
+          <input id="noteFileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt,.doc,.docx" class="px-3 py-2 rounded-lg border border-slate-300 text-sm bg-slate-50" />
+        </div>
+        <button onclick="uploadNote()" class="w-full sm:w-auto bg-blue-700 hover:bg-blue-800 text-white font-bold px-6 py-2.5 rounded-lg cursor-pointer transition">
+          Upload & Save Offline
+        </button>
+        <p id="uploadStatus" class="text-xs font-semibold text-emerald-700 mt-2"></p>
+      </div>
+
+      <div class="mt-6">
+        <button onclick="showPanel('home')" class="nikkon-red-btn text-white font-bold px-5 py-3 rounded-xl cursor-pointer">
+          ← Back to Home
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. DEVELOPER INFO ==================== -->
+    <section id="dev" class="panel bg-slate-900/80 border border-white/20 rounded-2xl p-5 sm:p-7 shadow-2xl backdrop-blur-sm">
+      <div class="rgb-header rounded-xl p-4 mb-5">
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-950">Developer Information</h2>
+      </div>
+
+      <div class="bg-white text-slate-900 rounded-xl p-6 shadow-lg space-y-3">
+        <div class="flex items-center gap-4 mb-3">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-700 via-purple-600 to-red-600 flex items-center justify-center text-white text-2xl font-extrabold shadow">
+            N
+          </div>
+          <div>
+            <h3 class="text-xl font-extrabold text-blue-700">NiKKON</h3>
+            <p class="text-sm font-semibold text-slate-600">CSE Student</p>
+          </div>
+        </div>
+        <div class="border-t border-slate-200 pt-3 space-y-2 text-sm sm:text-base">
+          <p><strong class="text-slate-700">Name:</strong> NiKKON</p>
+          <p><strong class="text-slate-700">Department:</strong> CSE Student</p>
+          <p><strong class="text-slate-700">College:</strong> Northbengal Institute of Development Studies</p>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <button onclick="showPanel('home')" class="nikkon-red-btn text-white font-bold px-5 py-3 rounded-xl cursor-pointer">
+          ← Back to Home
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SEMESTERS (1st–8th) ==================== -->
+    <section id="semesters" class="panel bg-slate-900/80 border border-white/20 rounded-2xl p-5 sm:p-7 shadow-2xl backdrop-blur-sm">
+      <div class="rgb-header rounded-xl p-4 mb-4">
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-950">Select Semester (1st to 8th)</h2>
+      </div>
+      <p class="text-sm text-white/90 mb-4">
+        Choose a semester below. Your Subject Notes and Class Routine will automatically filter for the selected semester.
+      </p>
+
+      <div id="semesterGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+      <div class="mt-6">
+        <button onclick="showPanel('home')" class="nikkon-red-btn text-white font-bold px-5 py-3 rounded-xl cursor-pointer">
+          ← Back to Home
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CLASS ROUTINE ==================== -->
+    <section id="routine" class="panel bg-slate-900/80 border border-white/20 rounded-2xl p-5 sm:p-7 shadow-2xl backdrop-blur-sm">
+      <div class="rgb-header rounded-xl p-4 mb-5">
+        <h2 id="routineHeader" class="text-lg sm:text-xl font-extrabold text-slate-950">Class Routine — 1st Semester</h2>
+      </div>
+
+      <!-- Add Routine Form -->
+      <div class="bg-white text-slate-900 rounded-xl p-4 mb-5 shadow">
+        <h3 class="text-sm font-bold text-slate-700 mb-3">Add Routine Entry</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 mb-3">
+          <select id="routineDay" class="px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600">
+            <option value="Sunday">Sunday</option>
+            <option value="Monday">Monday</option>
+            <option value="Tuesday">Tuesday</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+            <option value="Saturday">Saturday</option>
+          </select>
+          <input id="routineTime" type="text" placeholder="Time (e.g. 9:00 AM)" class="px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          <input id="routineSubject" type="text" placeholder="Subject (e.g. SPL)" class="px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          <input id="routineRoom" type="text" placeholder="Room / Note (e.g. 204)" class="px-3 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <button onclick="addRoutine()" class="w-full sm:w-auto bg-blue-700 hover:bg-blue-800 text-white font-bold px-5 py-2.5 rounded-lg cursor-pointer transition">
+          Add Class
+        </button>
+      </div>
+
+      <!-- Routine Table -->
+      <div class="overflow-x-auto bg-white rounded-xl shadow">
+        <table class="w-full text-left border-collapse text-slate-900">
+          <thead>
+            <tr class="bg-slate-900 text-white text-xs sm:text-sm">
+              <th class="p-3 font-bold">Day</th>
+              <th class="p-3 font-bold">Time</th>
+              <th class="p-3 font-bold">Subject</th>
+              <th class="p-3 font-bold">Room / Note</th>
+              <th class="p-3 font-bold text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="routineBody" class="divide-y divide-slate-200 text-xs sm:text-sm"></tbody>
+        </table>
+      </div>
+
+      <div class="mt-6">
+        <button onclick="showPanel('home')" class="nikkon-red-btn text-white font-bold px-5 py-3 rounded-xl cursor-pointer">
+          ← Back to Home
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== OFFLINE & BACKUP STATUS ==================== -->
+    <section id="offline" class="panel bg-slate-900/80 border border-white/20 rounded-2xl p-5 sm:p-7 shadow-2xl backdrop-blur-sm">
+      <div class="rgb-header rounded-xl p-4 mb-5">
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-950">Offline Status & JSON Backup</h2>
+      </div>
+
+      <div class="bg-white text-slate-900 rounded-xl p-5 shadow space-y-4">
+        <div id="storageSummary" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center"></div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-2 border-t border-slate-200">
+          <button onclick="exportBackup()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold px-5 py-2.5 rounded-lg cursor-pointer transition">
+            Export JSON Backup
+          </button>
+          <button onclick="resetDefaults()" class="bg-red-600 hover:bg-red-700 text-white font-bold px-5 py-2.5 rounded-lg cursor-pointer transition">
+            Reset Default Subjects
+          </button>
+        </div>
+        <p class="text-xs text-slate-500">
+          Note: Uploaded PDF/image files are stored locally inside your browser's IndexedDB. Settings, subjects, and class routines are stored in localStorage.
+        </p>
+      </div>
+
+      <div class="mt-6">
+        <button onclick="showPanel('home')" class="nikkon-red-btn text-white font-bold px-5 py-3 rounded-xl cursor-pointer">
+          ← Back to Home
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Default configuration constants
+    const SEMESTERS = [
+      '1st Semester', '2nd Semester', '3rd Semester', '4th Semester',
+      '5th Semester', '6th Semester', '7th Semester', '8th Semester'
+    ];
+    const DEFAULT_SUBJECTS = ['SPL', 'EEC', 'Physics', 'Calculus', 'English'];
+    const DB_NAME = 'NikkonOfflineNotesDB';
+    const STORE_NAME = 'notes';
+
+    let toastTimer = null;
+
+    // Non-blocking toast notification (replaces alert)
+    function showToast(message, isError = false) {
+      const box = document.getElementById('toastBox');
+      box.textContent = message;
+      box.className = `fixed bottom-5 right-5 z-50 max-w-xs px-4 py-3 rounded-xl shadow-2xl text-sm font-semibold border ${
+        isError
+          ? 'bg-red-700 text-white border-red-300'
+          : 'bg-slate-900 text-white border-white/25'
+      }`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3000);
+    }
+
+    // Retrieve app state from localStorage
+    function getState() {
+      try {
+        return {
+          appName: localStorage.getItem('nikkon_app_name') || 'NiKKON',
+          activeSemester: localStorage.getItem('nikkon_active_sem') || '1st Semester',
+          subjects: JSON.parse(localStorage.getItem('nikkon_subjects') || 'null') || [...DEFAULT_SUBJECTS],
+          routines: JSON.parse(localStorage.getItem('nikkon_routines') || '[]')
+        };
+      } catch (err) {
+        return {
+          appName: 'NiKKON',
+          activeSemester: '1st Semester',
+          subjects: [...DEFAULT_SUBJECTS],
+          routines: []
+        };
+      }
+    }
+
+    // Save app state to localStorage
+    function saveState(state) {
+      localStorage.setItem('nikkon_app_name', state.appName);
+      localStorage.setItem('nikkon_active_sem', state.activeSemester);
+      localStorage.setItem('nikkon_subjects', JSON.stringify(state.subjects));
+      localStorage.setItem('nikkon_routines', JSON.stringify(state.routines));
+    }
+
+    // Open IndexedDB for offline PDF/image storage
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    // Fetch all stored offline note entries
+    async function getAllNotes() {
+      try {
+        const db = await openDB();
+        return new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => resolve([]);
+        });
+      } catch (err) {
+        return [];
+      }
+    }
+
+    // Switch visible panel and refresh its content
+    function showPanel(panelId) {
+      document.querySelectorAll('.panel').forEach((el) => el.classList.remove('active'));
+      const target = document.getElementById(panelId);
+      if (target) target.classList.add('active');
+
+      syncLabels();
+      if (panelId === 'subjects' || panelId === 'edit') renderSubjects();
+      if (panelId === 'semesters') renderSemesters();
+      if (panelId === 'routine') renderRoutine();
+      if (panelId === 'offline') updateStorageSummary();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Keep headers and badges synced with active state
+    function syncLabels() {
+      const state = getState();
+      document.title = `${state.appName} — CSE Notes & Routine`;
+      document.getElementById('headerAppName').textContent = state.appName;
+      document.getElementById('headerSemBadge').textContent = `Active: ${state.activeSemester}`;
+      document.getElementById('homeSemStatus').textContent = `Currently Viewing: ${state.activeSemester} • Offline Ready`;
+      document.getElementById('notesHeader').textContent = `Subject Notes — ${state.activeSemester}`;
+      document.getElementById('routineHeader').textContent = `Class Routine — ${state.activeSemester}`;
+      document.getElementById('uploadSemNote').textContent = `Notes will be saved under: ${state.activeSemester}`;
+    }
+
+    // Save custom app name
+    function saveAppName() {
+      const input = document.getElementById('appNameInput');
+      const val = input.value.trim();
+      if (!val) return showToast('Please enter a valid app name.', true);
+      const state = getState();
+      state.appName = val;
+      saveState(state);
+      syncLabels();
+      showToast(`App name updated to "${val}".`);
+    }
+
+    // Add a new subject
+    function addSubject() {
+      const input = document.getElementById('newSubjectInput');
+      const name = input.value.trim();
+      if (!name) return showToast('Please enter a subject name.', true);
+      const state = getState();
+      if (state.subjects.some((s) => s.toLowerCase() === name.toLowerCase())) {
+        return showToast('Subject already exists.', true);
+      }
+      state.subjects.push(name);
+      saveState(state);
+      input.value = '';
+      renderSubjects();
+      showToast(`Added subject "${name}".`);
+    }
+
+    // Rename an existing subject inline
+    function renameSubject(index) {
+      const state = getState();
+      const input = document.getElementById(`edit-sub-${index}`);
+      if (!input) return;
+      const newName = input.value.trim();
+      if (!newName) return showToast('Subject name cannot be empty.', true);
+      state.subjects[index] = newName;
+      saveState(state);
+      renderSubjects();
+      showToast(`Subject updated to "${newName}".`);
+    }
+
+    // Delete a subject from the list
+    function deleteSubject(index) {
+      const state = getState();
+      const removed = state.subjects.splice(index, 1);
+      saveState(state);
+      renderSubjects();
+      showToast(`Removed subject "${removed[0]}".`);
+    }
+
+    // Upload a file note to IndexedDB
+    async function uploadNote() {
+      const state = getState();
+      const subject = document.getElementById('uploadSubjectSelect').value;
+      const fileInput = document.getElementById('noteFileInput');
+      const statusEl = document.getElementById('uploadStatus');
+      const file = fileInput.files[0];
+
+      if (!subject) return showToast('Please add/select a subject first.', true);
+      if (!file) return showToast('Please select a file (PDF, image, TXT, DOC).', true);
+
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).add({
+          semester: state.activeSemester,
+          subject,
+          name: file.name,
+          type: file.type || 'application/octet-stream',
+          size: file.size,
+          blob: file,
+          addedAt: new Date().toISOString()
+        });
+        tx.oncomplete = async () => {
+          fileInput.value = '';
+          const msg = `Saved "${file.name}" under ${state.activeSemester} → ${subject}.`;
+          statusEl.textContent = msg;
+          showToast('Note saved for offline reading!');
+          await renderSubjects();
+        };
+      } catch (err) {
+        showToast('Could not save file offline.', true);
+      }
+    }
+
+    // Open a stored note in a new tab
+    async function openNote(id) {
+      const notes = await getAllNotes();
+      const item = notes.find((n) => n.id === id);
+      if (!item) return showToast('File not found.', true);
+      const url = URL.createObjectURL(item.blob);
+      window.open(url, '_blank');
+    }
+
+    // Delete a stored note from IndexedDB
+    async function deleteNote(id) {
+      try {
+        const db = await openDB();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => {
+          showToast('Note deleted.');
+          renderSubjects();
+        };
+      } catch (err) {
+        showToast('Error deleting note.', true);
+      }
+    }
+
+    // Escape HTML to prevent XSS in user-entered text
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Render subjects list, edit panel list, and upload dropdown
+    async function renderSubjects() {
+      const state = getState();
+      const appNameInput = document.getElementById('appNameInput');
+      if (appNameInput) appNameInput.value = state.appName;
+
+      // Update dropdown
+      const select = document.getElementById('uploadSubjectSelect');
+      if (select) {
+        select.innerHTML = state.subjects
+          .map((s) => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`)
+          .join('');
+      }
+
+      // Render manage subjects list in Edit Panel
+      const manageList = document.getElementById('manageSubjectsList');
+      if (manageList) {
+        manageList.innerHTML = state.subjects.length
+          ? state.subjects
+              .map(
+                (s, i) => `
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-50 border border-slate-200 p-2 rounded-lg">
+                <input id="edit-sub-${i}" type="text" value="${escapeHtml(s)}" class="flex-1 px-2.5 py-1.5 rounded border border-slate-300 text-sm" />
+                <div class="flex gap-2">
+                  <button onclick="renameSubject(${i})" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">Save</button>
+                  <button onclick="deleteSubject(${i})" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">Delete</button>
+                </div>
+              </div>
+            `
+              )
+              .join('')
+          : '<p class="text-sm text-slate-500">No subjects added yet.</p>';
+      }
+
+      // Render Subject Notes cards on Page 1
+      const container = document.getElementById('subjectsContainer');
+      if (!container) return;
+      const notes = await getAllNotes();
+      const semNotes = notes.filter((n) => (n.semester || '1st Semester') === state.activeSemester);
+
+      container.innerHTML = state.subjects.length
+        ? state.subjects
+            .map((subject) => {
+              const subNotes = semNotes.filter((n) => n.subject === subject);
+              const notesHtml = subNotes.length
+                ? subNotes
+                    .map(
+                      (n) => `
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-blue-50 border border-blue-100 rounded-lg px-3 py-2">
+                      <span class="text-sm font-medium text-slate-800 break-all">${escapeHtml(n.name)}</span>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="openNote(${n.id})" class="bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">Open</button>
+                        <button onclick="deleteNote(${n.id})" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">Delete</button>
+                      </div>
+                    </div>
+                  `
+                    )
+                    .join('')
+                : '<p class="text-sm text-slate-500 italic">No notes uploaded yet for this semester.</p>';
+
+              return `
+                <div class="bg-white rounded-xl p-4 sm:p-5 shadow-md">
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-lg sm:text-xl font-extrabold" style="color: #1d4ed8;">${escapeHtml(subject)}</h3>
+                    <span class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full">${subNotes.length} file(s)</span>
+                  </div>
+                  <div class="space-y-2">${notesHtml}</div>
+                </div>
+              `;
+            })
+            .join('')
+        : '<div class="bg-white text-slate-700 rounded-xl p-5 text-center font-medium">No subjects available. Add one from the Edit / Control Panel.</div>';
+    }
+
+    // Select active semester
+    function selectSemester(sem) {
+      const state = getState();
+      state.activeSemester = sem;
+      saveState(state);
+      syncLabels();
+      renderSemesters();
+      showToast(`Switched to ${sem}`);
+    }
+
+    // Render 1st–8th semester buttons
+    function renderSemesters() {
+      const state = getState();
+      const grid = document.getElementById('semesterGrid');
+      grid.innerHTML = SEMESTERS.map((sem) => {
+        const isActive = state.activeSemester === sem;
+        return `
+          <button
+            onclick="selectSemester('${sem}')"
+            class="px-4 py-4 rounded-xl font-bold text-sm sm:text-base border-2 transition cursor-pointer ${
+              isActive
+                ? 'bg-blue-700 border-yellow-300 text-white shadow-lg scale-[1.02]'
+                : 'bg-white/10 hover:bg-white/20 border-white/30 text-white'
+            }"
+          >
+            ${sem}
+            ${isActive ? '<div class="text-xs text-yellow-300 mt-1">Active</div>' : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Add a class routine entry
+    function addRoutine() {
+      const state = getState();
+      const day = document.getElementById('routineDay').value;
+      const time = document.getElementById('routineTime').value.trim();
+      const subject = document.getElementById('routineSubject').value.trim();
+      const room = document.getElementById('routineRoom').value.trim() || '—';
+
+      if (!time || !subject) {
+        return showToast('Please enter both Time and Subject.', true);
+      }
+
+      state.routines.push({
+        id: Date.now(),
+        semester: state.activeSemester,
+        day,
+        time,
+        subject,
+        room
+      });
+      saveState(state);
+
+      document.getElementById('routineTime').value = '';
+      document.getElementById('routineSubject').value = '';
+      document.getElementById('routineRoom').value = '';
+      renderRoutine();
+      showToast('Class routine entry added.');
+    }
+
+    // Delete a class routine entry
+    function deleteRoutine(id) {
+      const state = getState();
+      state.routines = state.routines.filter((r) => r.id !== id);
+      saveState(state);
+      renderRoutine();
+      showToast('Routine entry deleted.');
+    }
+
+    // Render class routine table for active semester
+    function renderRoutine() {
+      const state = getState();
+      const tbody = document.getElementById('routineBody');
+      const list = state.routines.filter((r) => r.semester === state.activeSemester);
+
+      if (!list.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="p-6 text-center text-slate-500">
+              No routine added for ${escapeHtml(state.activeSemester)} yet.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = list
+        .map(
+          (r) => `
+          <tr class="hover:bg-slate-50">
+            <td class="p-3 font-bold text-blue-700">${escapeHtml(r.day)}</td>
+            <td class="p-3">${escapeHtml(r.time)}</td>
+            <td class="p-3 font-semibold">${escapeHtml(r.subject)}</td>
+            <td class="p-3">${escapeHtml(r.room)}</td>
+            <td class="p-3 text-right">
+              <button onclick="deleteRoutine(${r.id})" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+                Delete
+              </button>
+            </td>
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    // Update offline storage summary cards
+    async function updateStorageSummary() {
+      const state = getState();
+      const notes = await getAllNotes();
+      const summary = document.getElementById('storageSummary');
+      summary.innerHTML = `
+        <div class="bg-blue-50 border border-blue-100 rounded-xl p-3">
+          <div class="text-xs font-bold text-slate-500">Active</div>
+          <div class="text-sm font-extrabold text-blue-700 mt-1">${escapeHtml(state.activeSemester)}</div>
+        </div>
+        <div class="bg-purple-50 border border-purple-100 rounded-xl p-3">
+          <div class="text-xs font-bold text-slate-500">Subjects</div>
+          <div class="text-xl font-extrabold text-purple-700 mt-0.5">${state.subjects.length}</div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-3">
+          <div class="text-xs font-bold text-slate-500">Offline Notes</div>
+          <div class="text-xl font-extrabold text-emerald-700 mt-0.5">${notes.length}</div>
+        </div>
+        <div class="bg-red-50 border border-red-100 rounded-xl p-3">
+          <div class="text-xs font-bold text-slate-500">Routines</div>
+          <div class="text-xl font-extrabold text-red-700 mt-0.5">${state.routines.length}</div>
+        </div>
+      `;
+    }
+
+    // Export settings, subjects, and routines as JSON
+    function exportBackup() {
+      const data = JSON.stringify(getState(), null, 2);
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'nikkon-cse-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON downloaded.');
+    }
+
+    // Reset subjects back to the 5 defaults
+    function resetDefaults() {
+      const state = getState();
+      state.subjects = [...DEFAULT_SUBJECTS];
+      saveState(state);
+      renderSubjects();
+      updateStorageSummary();
+      showToast('Default subjects restored.');
+    }
+
+    // Initialize app on load
+    window.addEventListener('DOMContentLoaded', () => {
+      syncLabels();
+      renderSubjects();
+    });
+  </script>
+</body>
+</html>
