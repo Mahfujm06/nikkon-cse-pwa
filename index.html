@@ -5,16 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0011ff" />
   <meta name="description" content="NiKKON - Offline CSE Study Hub, Notes & Class Routine PWA" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NiKKON" />
   <title>NiKKON — CSE Study Hub</title>
 
-  <!-- Inline SVG Favicon -->
+  <!-- Inline SVG Favicon & Apple Touch Icon -->
   <link
     rel="icon"
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230011ff'/%3E%3Cstop offset='55%25' stop-color='%23c800ff'/%3E%3Cstop offset='100%25' stop-color='%23ff0026'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Cpath d='M32 94V34h16l32 40V34h16v60H80L48 54v40H32z' fill='%23ffffff'/%3E%3C/svg%3E"
   />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <link rel="manifest" href="./manifest.json" />
 
   <style>
@@ -225,7 +228,7 @@
       flex-wrap: wrap;
     }
 
-    /* Red Home Buttons (#dc2626) */
+    /* 6 Red Home Buttons (#dc2626) */
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -1013,7 +1016,7 @@
   </header>
 
   <main class="container">
-    <!-- HOME VIEW (Exactly 6 Buttons in Serial Order) -->
+    <!-- HOME VIEW: 6 Hardcoded Main Navigation Buttons in Exact Serial Order -->
     <section id="view-home">
       <div class="hero-card">
         <div class="hero-logo-wrap" id="heroLogoBtn" title="NiKKON CSE Hub">
@@ -1043,9 +1046,9 @@
         </div>
       </div>
 
-      <!-- 6 Main Navigation Buttons in Serial Order -->
-      <div class="menu-grid">
-        <button class="red-btn" data-nav="subjects">
+      <!-- Hardcoded 6-Button Main Navigation (Never modified by data.json) -->
+      <nav class="menu-grid" id="mainNavGrid" aria-label="Main Navigation">
+        <button type="button" class="red-btn" data-nav="subjects">
           <span class="red-btn-icon">📚</span>
           <span>
             <span class="red-btn-title">1. Subject List</span>
@@ -1053,7 +1056,7 @@
           </span>
         </button>
 
-        <button class="red-btn" data-nav="notes-hub">
+        <button type="button" class="red-btn" data-nav="notes-hub">
           <span class="red-btn-icon">📝</span>
           <span>
             <span class="red-btn-title">2. Subject Note &amp; Class Note</span>
@@ -1061,7 +1064,7 @@
           </span>
         </button>
 
-        <button class="red-btn" data-nav="semester">
+        <button type="button" class="red-btn" data-nav="semester">
           <span class="red-btn-icon">🎓</span>
           <span>
             <span class="red-btn-title">3. Semester (1st–8th)</span>
@@ -1069,7 +1072,7 @@
           </span>
         </button>
 
-        <button class="red-btn" data-nav="routine">
+        <button type="button" class="red-btn" data-nav="routine">
           <span class="red-btn-icon">🗓️</span>
           <span>
             <span class="red-btn-title">4. Class Routine</span>
@@ -1077,7 +1080,7 @@
           </span>
         </button>
 
-        <button class="red-btn" data-nav="developer">
+        <button type="button" class="red-btn" data-nav="developer">
           <span class="red-btn-icon">👨‍💻</span>
           <span>
             <span class="red-btn-title">5. Developer Info</span>
@@ -1085,15 +1088,14 @@
           </span>
         </button>
 
-        <!-- Hidden by default; unlocks after 5 taps on NiKKON logo + PIN "nikkon2026" -->
-        <button class="red-btn hidden" id="controlPanelHomeBtn" data-nav="control">
+        <button type="button" class="red-btn" id="controlPanelHomeBtn" data-nav="control">
           <span class="red-btn-icon">🛠️</span>
           <span>
             <span class="red-btn-title">6. Edit / Control Panel</span>
-            <span class="red-btn-sub">Manage subjects, notes, routine &amp; JSON</span>
+            <span class="red-btn-sub">PIN protected • Manage notes &amp; JSON</span>
           </span>
         </button>
-      </div>
+      </nav>
     </section>
 
     <!-- 1. SUBJECT LIST VIEW -->
@@ -1102,18 +1104,18 @@
         <div>
           <h2 class="panel-title">Subject List (<span id="subjectsSemLabel">1st</span>)</h2>
         </div>
-        <button class="btn-back" data-nav="home">← Back Home</button>
+        <button type="button" class="btn-back" data-nav="home">← Back Home</button>
       </div>
       <div class="subject-grid" id="subjectsContainer"></div>
     </section>
 
-    <!-- 2. SUBJECT NOTE & CLASS NOTE HUB VIEW (2 Sub-buttons) -->
+    <!-- 2. SUBJECT NOTE & CLASS NOTE SUB-VIEW (2 Buttons) -->
     <section id="view-notes-hub" class="panel hidden">
       <div class="panel-header">
         <div>
           <h2 class="panel-title">Subject Note &amp; Class Note (<span id="notesHubSemLabel">1st</span>)</h2>
         </div>
-        <button class="btn-back" data-nav="home">← Back Home</button>
+        <button type="button" class="btn-back" data-nav="home">← Back Home</button>
       </div>
       <div class="hub-grid">
         <button type="button" class="hub-btn hub-btn-blue" data-nav="class-notes">
@@ -1141,8 +1143,8 @@
           <h2 class="panel-title">Class Note (<span id="classNotesSemLabel">1st</span>)</h2>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn-outline" data-nav="vip-notes">⭐ VIP Subject Note</button>
-          <button class="btn-back" data-nav="notes-hub">← Back</button>
+          <button type="button" class="btn-outline" data-nav="vip-notes">⭐ VIP Subject Note</button>
+          <button type="button" class="btn-back" data-nav="notes-hub">← Back</button>
         </div>
       </div>
       <div class="subject-grid" id="classNotesContainer"></div>
@@ -1155,8 +1157,8 @@
           <h2 class="panel-title">VIP Subject Note (<span id="vipNotesSemLabel">1st</span>)</h2>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn-outline" data-nav="class-notes">📒 Class Note</button>
-          <button class="btn-back" data-nav="notes-hub">← Back</button>
+          <button type="button" class="btn-outline" data-nav="class-notes">📒 Class Note</button>
+          <button type="button" class="btn-back" data-nav="notes-hub">← Back</button>
         </div>
       </div>
       <div class="subject-grid" id="vipNotesContainer"></div>
@@ -1166,7 +1168,7 @@
     <section id="view-semester" class="panel hidden">
       <div class="panel-header">
         <h2 class="panel-title">Select Semester (1st – 8th)</h2>
-        <button class="btn-back" data-nav="home">← Back Home</button>
+        <button type="button" class="btn-back" data-nav="home">← Back Home</button>
       </div>
       <div class="sem-grid" id="semesterGrid"></div>
     </section>
@@ -1175,7 +1177,7 @@
     <section id="view-routine" class="panel hidden">
       <div class="panel-header">
         <h2 class="panel-title">Class Routine (<span id="routineSemLabel">1st</span>)</h2>
-        <button class="btn-back" data-nav="home">← Back Home</button>
+        <button type="button" class="btn-back" data-nav="home">← Back Home</button>
       </div>
       <div class="table-wrap">
         <table>
@@ -1197,7 +1199,7 @@
     <section id="view-developer" class="panel hidden">
       <div class="panel-header">
         <h2 class="panel-title">Developer Info</h2>
-        <button class="btn-back" data-nav="home">← Back Home</button>
+        <button type="button" class="btn-back" data-nav="home">← Back Home</button>
       </div>
       <div class="dev-card">
         <div class="dev-row">
@@ -1219,13 +1221,13 @@
       </div>
     </section>
 
-    <!-- 6. EDIT / CONTROL PANEL VIEW -->
+    <!-- 6. EDIT / CONTROL PANEL VIEW (PIN Protected: nikkon2026) -->
     <section id="view-control" class="panel hidden">
       <div class="panel-header">
         <h2 class="panel-title">Edit / Control Panel</h2>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn-outline" id="lockPanelBtn">🔒 Lock Panel</button>
-          <button class="btn-back" data-nav="home">← Back Home</button>
+          <button type="button" class="btn-outline" id="lockPanelBtn">🔒 Lock Panel</button>
+          <button type="button" class="btn-back" data-nav="home">← Back Home</button>
         </div>
       </div>
 
@@ -1235,9 +1237,9 @@
           <select id="adminSemSelect" class="form-control" style="display:inline-block; width:auto; margin-left:8px;"></select>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn-green" id="downloadJsonBtn">⬇ Download data.json (For GitHub)</button>
-          <button class="btn-outline" id="syncSharedBtn">🔄 Reload Shared data.json</button>
-          <button class="btn-outline" id="resetLocalBtn">♻ Reset Local Edits</button>
+          <button type="button" class="btn-green" id="downloadJsonBtn">⬇ Download data.json (For GitHub)</button>
+          <button type="button" class="btn-outline" id="syncSharedBtn">🔄 Reload Shared data.json</button>
+          <button type="button" class="btn-outline" id="resetLocalBtn">♻ Reset Local Edits</button>
         </div>
       </div>
 
@@ -1407,7 +1409,7 @@
   <div id="pinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
     <div class="modal-card">
       <h3 id="pinModalTitle">Unlock Edit / Control Panel</h3>
-      <p>Enter developer PIN to reveal and access the Control Panel.</p>
+      <p>Enter developer PIN to access the Edit / Control Panel.</p>
       <form id="pinForm">
         <div class="form-group">
           <label for="pinInput">PIN</label>
@@ -1472,7 +1474,6 @@
       const GITHUB_BRANCH = "main";
       const UNLOCK_PIN = "nikkon2026";
 
-      const VALID_IMAGE_EXTS = [".jpg", ".jpeg", ".png", ".webp", ".gif"];
       const VALID_ALL_EXTS = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".pdf"];
 
       const FALLBACK_DATA = {
@@ -1550,27 +1551,47 @@
         };
       }
 
-      function normalizeData(raw) {
-        const base = raw && typeof raw === "object" ? JSON.parse(JSON.stringify(raw)) : { appName: "NiKKON", semesters: {} };
-        if (!base.semesters || typeof base.semesters !== "object") base.semesters = {};
-        SEMESTERS.forEach((sem) => {
-          if (!base.semesters[sem]) {
-            base.semesters[sem] = { subjects: [], classNotes: [], vipSubjectNotes: [], routine: [] };
-          } else {
-            const s = base.semesters[sem];
-            s.subjects = Array.isArray(s.subjects) ? s.subjects.map((item, i) => normalizeSubject(item, sem, i)) : [];
-            s.classNotes = Array.isArray(s.classNotes) ? s.classNotes.map((item, i) => normalizeNoteItem(item, sem, i, "cn")) : [];
-            s.vipSubjectNotes = Array.isArray(s.vipSubjectNotes) ? s.vipSubjectNotes.map((item, i) => normalizeNoteItem(item, sem, i, "vip")) : [];
-            s.routine = Array.isArray(s.routine) ? s.routine : [];
-          }
-        });
-        if (base.semesters["1st"].subjects.length === 0) {
-          base.semesters["1st"].subjects = JSON.parse(JSON.stringify(FALLBACK_DATA.semesters["1st"].subjects));
-        }
-        return base;
+      function normalizeRoutineItem(slot) {
+        return {
+          day: slot && slot.day ? String(slot.day) : "",
+          time: slot && slot.time ? String(slot.time) : "",
+          subject: slot && slot.subject ? String(slot.subject) : "",
+          room: slot && slot.room ? String(slot.room) : "",
+          instructor: slot && slot.instructor ? String(slot.instructor) : ""
+        };
       }
 
-      let appData = normalizeData(FALLBACK_DATA);
+      // CRITICAL: Only merge semester content arrays (subjects, classNotes, vipSubjectNotes, routine).
+      // Never touch navigation buttons, tab order, or UI layout.
+      function mergeSafeContentData(raw) {
+        const safeResult = {
+          appName: "NiKKON",
+          updatedAt: raw && typeof raw === "object" && raw.updatedAt ? String(raw.updatedAt) : new Date().toISOString().slice(0, 10),
+          semesters: {}
+        };
+
+        const rawSemesters = raw && typeof raw === "object" && raw.semesters && typeof raw.semesters === "object"
+          ? raw.semesters
+          : {};
+
+        SEMESTERS.forEach((sem) => {
+          const src = rawSemesters[sem] && typeof rawSemesters[sem] === "object" ? rawSemesters[sem] : {};
+          safeResult.semesters[sem] = {
+            subjects: Array.isArray(src.subjects) ? src.subjects.map((item, i) => normalizeSubject(item, sem, i)) : [],
+            classNotes: Array.isArray(src.classNotes) ? src.classNotes.map((item, i) => normalizeNoteItem(item, sem, i, "cn")) : [],
+            vipSubjectNotes: Array.isArray(src.vipSubjectNotes) ? src.vipSubjectNotes.map((item, i) => normalizeNoteItem(item, sem, i, "vip")) : [],
+            routine: Array.isArray(src.routine) ? src.routine.map(normalizeRoutineItem) : []
+          };
+        });
+
+        if (safeResult.semesters["1st"].subjects.length === 0) {
+          safeResult.semesters["1st"].subjects = JSON.parse(JSON.stringify(FALLBACK_DATA.semesters["1st"].subjects));
+        }
+
+        return safeResult;
+      }
+
+      let appData = mergeSafeContentData(FALLBACK_DATA);
       let activeSemester = localStorage.getItem(STORAGE_ACTIVE_SEM) || "1st";
       if (!SEMESTERS.includes(activeSemester)) activeSemester = "1st";
 
@@ -1609,7 +1630,6 @@
       const netLabel = document.getElementById("netLabel");
       const topHomeBtn = document.getElementById("topHomeBtn");
       const installAppBtn = document.getElementById("installAppBtn");
-      const controlPanelHomeBtn = document.getElementById("controlPanelHomeBtn");
       const btnSubHint = document.getElementById("btnSubHint");
 
       const subjectsSemLabel = document.getElementById("subjectsSemLabel");
@@ -1715,13 +1735,13 @@
       window.addEventListener("offline", updateOnlineStatus);
       updateOnlineStatus();
 
-      // Offline / Shared Sync
+      // Offline / Shared Sync (Content-only merge; never mutates navigation or UI layout)
       async function loadSharedData() {
         syncPill.textContent = "Sync: Loading...";
         let shared = null;
 
         try {
-          const response = await fetch("./data.json", { cache: "no-cache" });
+          const response = await fetch("./data.json", { cache: "no-store" });
           if (!response.ok) throw new Error("HTTP " + response.status);
           shared = await response.json();
           localStorage.setItem(STORAGE_SHARED_CACHE, JSON.stringify(shared));
@@ -1750,13 +1770,13 @@
         const localEditsRaw = localStorage.getItem(STORAGE_LOCAL_EDITS);
         if (localEditsRaw) {
           try {
-            appData = normalizeData(JSON.parse(localEditsRaw));
+            appData = mergeSafeContentData(JSON.parse(localEditsRaw));
             syncPill.textContent = "Sync: Local Edits Active";
           } catch (_) {
-            appData = normalizeData(shared || FALLBACK_DATA);
+            appData = mergeSafeContentData(shared || FALLBACK_DATA);
           }
         } else {
-          appData = normalizeData(shared || FALLBACK_DATA);
+          appData = mergeSafeContentData(shared || FALLBACK_DATA);
           if (!shared) syncPill.textContent = "Sync: Built-in Default";
         }
 
@@ -1769,10 +1789,16 @@
         syncPill.textContent = "Sync: Local Edits Saved";
       }
 
-      // Navigation
+      // Navigation (Button 6 triggers PIN modal if not yet unlocked)
+      function openPinModal() {
+        pinInput.value = "";
+        pinModal.classList.remove("hidden");
+        setTimeout(() => pinInput.focus(), 60);
+      }
+
       function navigateTo(viewName) {
         if (viewName === "control" && !isControlUnlocked) {
-          showToast("Unlock via 5 taps on NiKKON logo + PIN.");
+          openPinModal();
           return;
         }
         if (!views[viewName]) return;
@@ -1790,7 +1816,9 @@
         }
       });
 
-      // 5-Tap Logo Unlock + PIN "nikkon2026"
+      topHomeBtn.addEventListener("click", () => navigateTo("home"));
+
+      // 5-Tap Logo Unlock shortcut + Button 6 click -> PIN "nikkon2026"
       function handleLogoTap() {
         logoTapCount += 1;
         clearTimeout(logoTapTimer);
@@ -1804,9 +1832,7 @@
             navigateTo("control");
             return;
           }
-          pinInput.value = "";
-          pinModal.classList.remove("hidden");
-          setTimeout(() => pinInput.focus(), 60);
+          openPinModal();
         }
       }
 
@@ -1817,12 +1843,15 @@
         pinModal.classList.add("hidden");
       });
 
+      pinModal.addEventListener("click", (e) => {
+        if (e.target === pinModal) pinModal.classList.add("hidden");
+      });
+
       pinForm.addEventListener("submit", (e) => {
         e.preventDefault();
         if (pinInput.value.trim() === UNLOCK_PIN) {
           isControlUnlocked = true;
           pinModal.classList.add("hidden");
-          controlPanelHomeBtn.classList.remove("hidden");
           showToast("Control Panel unlocked!");
           navigateTo("control");
         } else {
@@ -1833,7 +1862,6 @@
 
       document.getElementById("lockPanelBtn").addEventListener("click", () => {
         isControlUnlocked = false;
-        controlPanelHomeBtn.classList.add("hidden");
         navigateTo("home");
         showToast("Control Panel locked.");
       });
@@ -1921,7 +1949,7 @@
         semData.subjects.forEach((sub) => {
           const card = document.createElement("article");
           card.className = "subject-card";
-          const topicsText = sub.topics || sub.notes || "";
+          const topicsText = sub.topics || "";
           const previewText = topicsText.length > 150 ? topicsText.slice(0, 150) + "..." : topicsText;
 
           card.innerHTML = `
@@ -2370,7 +2398,6 @@
           if (!cleaned.startsWith("notes/")) {
             cleaned = `notes/${cleaned.replace(/^notes\/+/, "")}`;
           }
-          // Re-validate extension so .jpg/.pdf is never truncated
           const lastSlash = cleaned.lastIndexOf("/");
           const filePart = cleaned.slice(lastSlash + 1);
           const dotIdx = filePart.lastIndexOf(".");
@@ -2399,7 +2426,6 @@
         if (!file) throw new Error("No file selected.");
         if (file.size === 0) throw new Error("Selected file is empty (0 bytes).");
 
-        // Primary: file.arrayBuffer()
         if (typeof file.arrayBuffer === "function") {
           try {
             const buffer = await file.arrayBuffer();
@@ -2411,7 +2437,6 @@
           }
         }
 
-        // Fallback: FileReader
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => {
@@ -2592,7 +2617,6 @@
             branch: GITHUB_BRANCH
           });
 
-          // Handle existing file conflict (409 / 422 missing or mismatched SHA)
           if (!response.ok && (response.status === 409 || response.status === 422)) {
             const checkResp = await fetch(`${apiUrl}?ref=${encodeURIComponent(GITHUB_BRANCH)}`, {
               method: "GET",
@@ -2809,12 +2833,25 @@
         installAppBtn.classList.add("hidden");
       });
 
-      // Register Service Worker
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        installAppBtn.classList.add("hidden");
+        showToast("NiKKON installed as Standalone App!");
+      });
+
+      // Register Service Worker with explicit scope ./
       if ("serviceWorker" in navigator) {
         window.addEventListener("load", () => {
-          navigator.serviceWorker.register("./sw.js").catch((err) => {
-            console.warn("SW registration skipped:", err);
-          });
+          navigator.serviceWorker
+            .register("./sw.js", { scope: "./" })
+            .then((registration) => {
+              if (registration && typeof registration.update === "function") {
+                registration.update().catch(() => {});
+              }
+            })
+            .catch((err) => {
+              console.warn("SW registration skipped:", err);
+            });
         });
       }
 
