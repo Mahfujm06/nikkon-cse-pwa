@@ -2,2864 +2,752 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0011ff" />
-  <meta name="description" content="NiKKON - Offline CSE Study Hub, Notes & Class Routine PWA" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="NiKKON" />
-  <title>NiKKON — CSE Study Hub</title>
-
-  <!-- Inline SVG Favicon & Apple Touch Icon -->
-  <link
-    rel="icon"
-    type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230011ff'/%3E%3Cstop offset='55%25' stop-color='%23c800ff'/%3E%3Cstop offset='100%25' stop-color='%23ff0026'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Cpath d='M32 94V34h16l32 40V34h16v60H80L48 54v40H32z' fill='%23ffffff'/%3E%3C/svg%3E"
-  />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <title>NiKKON — CSE Notes & Routine</title>
   <link rel="manifest" href="./manifest.json" />
-
   <style>
     :root {
-      --bg-gradient: linear-gradient(125deg, #0011ff 0%, #c800ff 55%, #ff0026 100%);
-      --btn-red: #dc2626;
-      --btn-red-hover: #b91c1c;
-      --subject-blue: #1d4ed8;
-      --card-bg: rgba(255, 255, 255, 0.94);
-      --glass-bg: rgba(15, 23, 42, 0.42);
-      --text-dark: #0f172a;
-      --text-muted: #475569;
-      --border-soft: rgba(255, 255, 255, 0.28);
-      --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.28);
-      --radius-lg: 18px;
-      --radius-md: 12px;
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #4f46e5;
+      --primary-dark: #3730a3;
+      --danger: #dc2626;
+      --success: #15803d;
+      --border: #cbd5e1;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html,
+    * { box-sizing: border-box; }
     body {
-      min-height: 100%;
-      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
-      color: var(--text-dark);
-      background: var(--bg-gradient);
-      background-attachment: fixed;
-      line-height: 1.5;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(135deg, #4f46e5 0%, #9333ea 55%, #e11d48 100%);
+      min-height: 100vh;
+      color: var(--text);
     }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* Top Bar */
-    .topbar {
+    header {
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 20;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 18px;
-      background: var(--glass-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border-soft);
-      color: #ffffff;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #fff;
+      backdrop-filter: blur(8px);
     }
-
-    .topbar-left {
+    .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       cursor: pointer;
       user-select: none;
     }
-
-    .logo-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 900;
-      letter-spacing: 1.4px;
-      color: #ffffff;
-    }
-
-    .logo-wordmark {
-      font-size: 1.15rem;
-      background: linear-gradient(90deg, #ffffff 0%, #e0e7ff 60%, #fecdd3 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-    }
-
-    .status-dot.offline {
-      background: #f59e0b;
-      box-shadow: 0 0 8px #f59e0b;
-    }
-
-    .btn-ghost {
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffffff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.26);
-    }
-
-    .btn-ghost:active {
-      transform: scale(0.96);
-    }
-
-    /* Main Container */
-    .container {
-      width: 100%;
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
-    }
-
-    /* Home Hero */
-    .hero-card {
-      background: rgba(15, 23, 42, 0.56);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-soft);
-      border-radius: 24px;
-      padding: 22px 14px;
-      text-align: center;
-      color: #ffffff;
-      box-shadow: var(--shadow-lg);
-      margin-bottom: 22px;
-    }
-
-    .hero-logo-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .hero-ascii-wrap {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: auto;
-      display: flex;
-      justify-content: center;
-    }
-
-    .hero-ascii {
-      display: inline-block;
-      margin: 0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      font-size: clamp(6px, 1.8vw, 14px);
-      line-height: 1.15;
-      font-weight: 800;
-      white-space: pre;
-      text-align: left;
-      overflow-x: auto;
-      max-width: 100%;
-      letter-spacing: 0;
-      color: #39ff14;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8), 0 0 8px rgba(57, 255, 20, 0.25);
-    }
-
-    .hero-sub {
-      display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      font-size: clamp(0.88rem, 2.8vw, 1.08rem);
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      margin-top: 8px;
-      color: #ffffff;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
-    }
-
-    .hero-meta {
-      margin-top: 14px;
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* 6 Red Home Buttons (#dc2626) */
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-    }
-
-    .red-btn {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      width: 100%;
-      padding: 18px 18px;
-      border: 2px solid rgba(255, 255, 255, 0.22);
-      border-radius: var(--radius-lg);
-      background: var(--btn-red);
-      color: #ffffff;
-      text-align: left;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(220, 38, 38, 0.38);
-      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .red-btn:hover {
-      background: var(--btn-red-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px rgba(185, 28, 28, 0.45);
-    }
-
-    .red-btn:active {
-      transform: scale(0.98);
-    }
-
-    .red-btn-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.18);
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #ec4899);
       display: grid;
       place-items: center;
-      font-size: 1.35rem;
-      flex-shrink: 0;
-    }
-
-    .red-btn-title {
-      font-size: 1.05rem;
       font-weight: 800;
-      display: block;
+      font-size: 18px;
     }
-
-    .red-btn-sub {
-      font-size: 0.8rem;
-      opacity: 0.9;
-      display: block;
-      margin-top: 2px;
-    }
-
-    /* Section Panels */
-    .panel {
-      background: var(--card-bg);
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow: var(--shadow-lg);
-      animation: fadeSlide 0.22s ease;
-    }
-
-    @keyframes fadeSlide {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .panel-header {
+    .badges {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
       flex-wrap: wrap;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 2px solid #e2e8f0;
-    }
-
-    .panel-title {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--text-dark);
-    }
-
-    .btn-back {
-      background: #0f172a;
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-
-    .btn-back:hover {
-      background: #1e293b;
-    }
-
-    /* Sub-view Note Hub Cards */
-    .hub-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-    }
-
-    .hub-btn {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      width: 100%;
-      padding: 22px 20px;
-      border: none;
-      border-radius: 16px;
-      color: #ffffff;
-      text-align: left;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .hub-btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .hub-btn-blue {
-      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
-    }
-
-    .hub-btn-purple {
-      background: linear-gradient(135deg, #7c3aed 0%, #dc2626 100%);
-    }
-
-    /* Subject & Note Cards (Blue Titles #1d4ed8) */
-    .subject-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .subject-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: var(--radius-md);
-      padding: 16px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .subject-title {
-      color: var(--subject-blue);
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
-    .badge-row {
-      display: flex;
       gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-      margin-bottom: 8px;
+      justify-content: flex-end;
     }
-
-    .subject-code {
-      display: inline-block;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: #1e40af;
-      background: #dbeafe;
-      padding: 3px 8px;
+    .pill {
+      font-size: 12px;
+      padding: 5px 10px;
       border-radius: 999px;
-    }
-
-    .type-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .type-badge.pdf {
-      color: #991b1b;
-      background: #fee2e2;
-    }
-
-    .type-badge.image {
-      color: #166534;
-      background: #dcfce7;
-    }
-
-    .note-box {
-      background: #f8fafc;
-      border-left: 4px solid var(--subject-blue);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.86rem;
-      color: #1e293b;
-      white-space: pre-wrap;
-    }
-
-    .note-card-image-wrap {
-      margin-top: 10px;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #f8fafc;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 0;
       cursor: pointer;
     }
-
-    .note-card-image {
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      max-height: 240px;
-      object-fit: cover;
+    .container {
+      max-width: 920px;
+      margin: 14px auto 40px;
+      padding: 0 12px;
     }
-
-    .note-card-image-caption {
-      font-size: 0.74rem;
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 680px) {
+      .nav-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .nav-btn {
+      padding: 12px;
+      border-radius: 12px;
+      border: 0;
+      background: #fff;
+      color: var(--text);
       font-weight: 700;
-      color: #1d4ed8;
-      padding: 6px 10px;
-      background: #eff6ff;
-      text-align: center;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
     }
-
-    .pdf-card-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+    .sub-tabs {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
-      font-size: 0.82rem;
-      color: #991b1b;
-      font-weight: 700;
     }
-
-    .subject-actions {
+    .btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 0;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn.secondary { background: #334155; }
+    .btn.success { background: var(--success); }
+    .btn.danger { background: var(--danger); }
+    .btn.ghost { background: #e2e8f0; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      margin-top: 4px;
+      margin-bottom: 10px;
+      background: #fff;
+    }
+    .row {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-    }
-
-    .btn-blue {
-      background: var(--subject-blue);
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
       align-items: center;
-      gap: 6px;
     }
-
-    .btn-blue:hover {
-      background: #1e40af;
-    }
-
-    .btn-blue:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .btn-outline {
-      background: #ffffff;
-      color: var(--text-dark);
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-outline:hover {
+    .item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
       background: #f8fafc;
     }
-
-    .btn-edit-sm {
-      background: #0284c7;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 5px 9px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
+    .note-img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-top: 8px;
+      display: block;
     }
-
-    .btn-edit-sm:hover {
-      background: #0369a1;
+    .alert {
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin: 8px 0;
+      font-size: 13px;
+      font-weight: 600;
     }
-
-    /* Semester Selector */
-    .sem-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 12px;
-    }
-
-    .sem-card {
-      border: 2px solid #e2e8f0;
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 16px 12px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .sem-card:hover {
-      border-color: var(--subject-blue);
-      transform: translateY(-2px);
-    }
-
-    .sem-card.active {
-      background: linear-gradient(135deg, #1d4ed8, #7c3aed);
-      color: #ffffff;
-      border-color: transparent;
-      box-shadow: 0 8px 20px rgba(29, 78, 216, 0.35);
-    }
-
-    .sem-card-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-
-    .sem-card-meta {
-      font-size: 0.78rem;
-      opacity: 0.85;
-      margin-top: 4px;
-    }
-
-    /* Routine Table */
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: 12px;
-      border: 1px solid #e2e8f0;
-    }
-
+    .alert.err { background: #fee2e2; color: #991b1b; }
+    .alert.ok { background: #dcfce7; color: #166534; }
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 560px;
-      background: #ffffff;
+      font-size: 14px;
     }
-
-    th,
-    td {
-      padding: 12px 14px;
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 9px;
       text-align: left;
-      border-bottom: 1px solid #e2e8f0;
-      font-size: 0.9rem;
     }
-
-    th {
-      background: #0f172a;
-      color: #ffffff;
-      font-weight: 700;
-    }
-
-    tr:nth-child(even) td {
-      background: #f8fafc;
-    }
-
-    /* Developer Info */
-    .dev-card {
-      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 24px;
-      display: grid;
-      gap: 14px;
-    }
-
-    .dev-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-      padding-bottom: 10px;
-      flex-wrap: wrap;
-    }
-
-    .dev-label {
-      color: #93c5fd;
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-
-    .dev-val {
-      font-weight: 700;
-      font-size: 0.98rem;
-    }
-
-    /* Admin / Control Panel */
-    .admin-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-      margin-top: 14px;
-    }
-
-    .admin-box {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 16px;
-    }
-
-    .admin-box h3 {
-      font-size: 1rem;
-      margin-bottom: 10px;
-      color: #0f172a;
-    }
-
-    .editing-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      background: #fef3c7;
-      border: 1px solid #f59e0b;
-      color: #92400e;
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .form-group {
-      margin-bottom: 10px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: #334155;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 9px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-family: inherit;
-      background: #ffffff;
-    }
-
-    textarea.form-control {
-      min-height: 78px;
-      resize: vertical;
-    }
-
-    .admin-toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-      padding: 12px;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 12px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .btn-green {
-      background: #16a34a;
-      color: #ffffff;
-      border: none;
-      border-radius: 9px;
-      padding: 10px 14px;
-      font-weight: 800;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-
-    .btn-green:hover {
-      background: #15803d;
-    }
-
-    .btn-green:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .btn-danger-sm {
-      background: #dc2626;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 5px 9px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .admin-list-title {
-      margin-top: 14px;
-      margin-bottom: 6px;
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: #334155;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-
-    .admin-list {
-      display: grid;
-      gap: 8px;
-      max-height: 240px;
-      overflow-y: auto;
-    }
-
-    .admin-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 0.84rem;
-    }
-
-    .admin-item-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    /* File Upload & GitHub Settings */
-    .image-upload-box {
-      background: #ffffff;
-      border: 1px dashed #94a3b8;
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 10px;
-    }
-
-    .image-upload-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .image-preview-wrap {
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 8px;
-    }
-
-    .image-preview-thumb {
-      width: 72px;
-      height: 72px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      flex-shrink: 0;
-    }
-
-    .pdf-preview-badge {
-      width: 72px;
-      height: 72px;
-      border-radius: 8px;
-      border: 1px solid #fca5a5;
-      background: #fee2e2;
-      color: #991b1b;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 0.8rem;
-      text-align: center;
-      flex-shrink: 0;
-    }
-
-    .image-preview-meta {
-      font-size: 0.78rem;
-      color: #334155;
-      word-break: break-all;
-      flex: 1;
-    }
-
-    .upload-status {
-      margin-top: 8px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      padding: 6px 8px;
-      border-radius: 6px;
-      background: #f1f5f9;
-      color: #334155;
-      word-break: break-word;
-    }
-
-    .upload-status.success {
-      background: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
-    }
-
-    .upload-status.error {
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fca5a5;
-    }
-
-    .upload-status.loading {
-      background: #dbeafe;
-      color: #1e40af;
-      border: 1px solid #93c5fd;
-    }
-
-    details.gh-settings {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-    }
-
-    details.gh-settings summary {
-      cursor: pointer;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: #0f172a;
-      user-select: none;
-    }
-
-    .gh-settings-body {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid #e2e8f0;
-    }
-
-    .gh-token-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .gh-token-row .form-control {
-      flex: 1;
-      min-width: 160px;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.7);
-      backdrop-filter: blur(6px);
-      display: grid;
-      place-items: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .modal-card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 6px;
-    }
-
-    .modal-card p {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .image-modal-img {
-      display: block;
-      width: 100%;
-      max-width: 100%;
-      max-height: 68vh;
-      object-fit: contain;
-      border-radius: 10px;
-      background: #0f172a;
-      margin-bottom: 14px;
-    }
-
-    .pdf-modal-frame {
-      width: 100%;
-      height: 65vh;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      background: #f8fafc;
-      margin-bottom: 14px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-      z-index: 200;
-    }
+    .hidden { display: none; }
   </style>
 </head>
 <body>
-  <!-- Top Bar -->
-  <header class="topbar">
-    <div class="topbar-left" id="topbarLogoBtn" title="NiKKON">
-      <div class="logo-badge">
-        <!-- SVG Logo -->
-        <svg width="32" height="32" viewBox="0 0 128 128" aria-hidden="true">
-          <defs>
-            <linearGradient id="topLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#0011ff" />
-              <stop offset="55%" stop-color="#c800ff" />
-              <stop offset="100%" stop-color="#ff0026" />
-            </linearGradient>
-          </defs>
-          <rect width="128" height="128" rx="28" fill="url(#topLogoGrad)" stroke="#ffffff" stroke-width="6" />
-          <path d="M32 94V34h16l32 40V34h16v60H80L48 54v40H32z" fill="#ffffff" />
-        </svg>
-        <span class="logo-wordmark">NiKKON</span>
+  <header>
+    <div class="brand" id="logoTap" title="Tap 5 times for Control Panel">
+      <div class="logo">N</div>
+      <div>
+        <div style="font-weight:800;font-size:15px;">NiKKON</div>
+        <div style="font-size:11px;opacity:0.8;">CSE Notes & Routine</div>
       </div>
     </div>
-
-    <div class="topbar-right">
-      <span class="pill" id="activeSemBadge">1st Semester</span>
-      <span class="pill">
-        <span class="status-dot" id="netDot"></span>
-        <span id="netLabel">Online</span>
-      </span>
-      <button class="btn-ghost hidden" id="installAppBtn">Install App</button>
-      <button class="btn-ghost hidden" id="topHomeBtn">Home</button>
+    <div class="badges">
+      <span class="pill" id="semBadge">1st Semester</span>
+      <span class="pill" id="netBadge">Checking...</span>
+      <button class="pill hidden" id="installBtn" type="button">Install App</button>
+      <button class="pill" id="homeBtn" type="button">Home</button>
     </div>
   </header>
 
   <main class="container">
-    <!-- HOME VIEW: 6 Hardcoded Main Navigation Buttons in Exact Serial Order -->
-    <section id="view-home">
-      <div class="hero-card">
-        <div class="hero-logo-wrap" id="heroLogoBtn" title="NiKKON CSE Hub">
-          <svg width="64" height="64" viewBox="0 0 128 128" aria-label="NiKKON Logo">
-            <defs>
-              <linearGradient id="heroLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#0011ff" />
-                <stop offset="55%" stop-color="#c800ff" />
-                <stop offset="100%" stop-color="#ff0026" />
-              </linearGradient>
-            </defs>
-            <rect width="128" height="128" rx="30" fill="url(#heroLogoGrad)" stroke="#ffffff" stroke-width="5" />
-            <path d="M32 94V34h16l32 40V34h16v60H80L48 54v40H32z" fill="#ffffff" />
-          </svg>
-          <div class="hero-ascii-wrap">
-<pre class="hero-ascii" aria-label="NiKKON"> _   _   _  _  __ _  __ ___  _   _ 
-| \ | | (_)| |/ /| |/ // _ \| \ | |
-|  \| | | || ' / | ' /| | | |  \| |
-| |\  | | || . \ | . \| |_| | |\  |
-|_| \_| |_||_|\_\|_|\_\\___/|_| \_|</pre>
+    <nav class="nav-grid" id="mainNav">
+      <button class="nav-btn active" data-view="subjects" type="button">1. Subject List</button>
+      <button class="nav-btn" data-view="notes" type="button">2. Subject Note & Class Note</button>
+      <button class="nav-btn" data-view="semester" type="button">3. Semester (1st–8th)</button>
+      <button class="nav-btn" data-view="routine" type="button">4. Class Routine</button>
+      <button class="nav-btn" data-view="about" type="button">5. Developer Info</button>
+      <button class="nav-btn" data-view="admin" type="button">6. Edit / Control Panel</button>
+    </nav>
+
+    <section class="card view" id="view-subjects">
+      <h3>Subject List</h3>
+      <div id="subjectsList"></div>
+    </section>
+
+    <section class="card view hidden" id="view-notes">
+      <h3>Subject Note & Class Note</h3>
+      <div class="sub-tabs">
+        <button class="btn" id="subTabClass" type="button">Class Note</button>
+        <button class="btn ghost" id="subTabVip" type="button">VIP Subject Note</button>
+      </div>
+      <div id="notesList"></div>
+    </section>
+
+    <section class="card view hidden" id="view-semester">
+      <h3>Select Semester</h3>
+      <div class="row" id="semesterButtons"></div>
+    </section>
+
+    <section class="card view hidden" id="view-routine">
+      <h3>Class Routine</h3>
+      <table>
+        <thead>
+          <tr><th>Day</th><th>Time</th><th>Subject</th><th>Room</th></tr>
+        </thead>
+        <tbody id="routineBody"></tbody>
+      </table>
+    </section>
+
+    <section class="card view hidden" id="view-about">
+      <h3>Developer Info</h3>
+      <p><strong>App:</strong> NiKKON CSE PWA</p>
+      <p><strong>Developer:</strong> Md Mahfuz Al Masud (NiKKON)</p>
+      <p><strong>Program:</strong> B.Sc. in CSE (Northbengal Institute of Development Studies)</p>
+    </section>
+
+    <section class="card view hidden" id="view-admin">
+      <div id="pinGate">
+        <h3>Control Panel Locked</h3>
+        <label>Enter PIN</label>
+        <input type="password" id="pinInput" placeholder="Enter PIN" />
+        <button class="btn" id="unlockBtn" type="button">Unlock</button>
+        <div id="pinMsg"></div>
+      </div>
+
+      <div id="adminPanel" class="hidden">
+        <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+          <h3 style="margin:0;">Control Panel</h3>
+          <div class="row">
+            <button class="btn secondary" id="reloadJsonBtn" type="button">Reload Shared data.json</button>
+            <button class="btn success" id="downloadJsonBtn" type="button">Download data.json (For GitHub)</button>
           </div>
         </div>
-        <p class="hero-sub">Education For CSE Student</p>
-        <div class="hero-meta">
-          <span class="pill" id="heroSemPill">Active: 1st Semester</span>
-          <span class="pill" id="syncPill">Sync: Ready</span>
-        </div>
-      </div>
 
-      <!-- Hardcoded 6-Button Main Navigation (Never modified by data.json) -->
-      <nav class="menu-grid" id="mainNavGrid" aria-label="Main Navigation">
-        <button type="button" class="red-btn" data-nav="subjects">
-          <span class="red-btn-icon">📚</span>
-          <span>
-            <span class="red-btn-title">1. Subject List</span>
-            <span class="red-btn-sub" id="btnSubHint">SPL, EEC, Physics, Calculus, English</span>
-          </span>
-        </button>
-
-        <button type="button" class="red-btn" data-nav="notes-hub">
-          <span class="red-btn-icon">📝</span>
-          <span>
-            <span class="red-btn-title">2. Subject Note &amp; Class Note</span>
-            <span class="red-btn-sub">Class Note &amp; VIP Subject Note (Image / PDF)</span>
-          </span>
-        </button>
-
-        <button type="button" class="red-btn" data-nav="semester">
-          <span class="red-btn-icon">🎓</span>
-          <span>
-            <span class="red-btn-title">3. Semester (1st–8th)</span>
-            <span class="red-btn-sub">Filter subjects, notes &amp; class routine</span>
-          </span>
-        </button>
-
-        <button type="button" class="red-btn" data-nav="routine">
-          <span class="red-btn-icon">🗓️</span>
-          <span>
-            <span class="red-btn-title">4. Class Routine</span>
-            <span class="red-btn-sub">Schedule table per semester</span>
-          </span>
-        </button>
-
-        <button type="button" class="red-btn" data-nav="developer">
-          <span class="red-btn-icon">👨‍💻</span>
-          <span>
-            <span class="red-btn-title">5. Developer Info</span>
-            <span class="red-btn-sub">NiKKON • CSE Student</span>
-          </span>
-        </button>
-
-        <button type="button" class="red-btn" id="controlPanelHomeBtn" data-nav="control">
-          <span class="red-btn-icon">🛠️</span>
-          <span>
-            <span class="red-btn-title">6. Edit / Control Panel</span>
-            <span class="red-btn-sub">PIN protected • Manage notes &amp; JSON</span>
-          </span>
-        </button>
-      </nav>
-    </section>
-
-    <!-- 1. SUBJECT LIST VIEW -->
-    <section id="view-subjects" class="panel hidden">
-      <div class="panel-header">
-        <div>
-          <h2 class="panel-title">Subject List (<span id="subjectsSemLabel">1st</span>)</h2>
-        </div>
-        <button type="button" class="btn-back" data-nav="home">← Back Home</button>
-      </div>
-      <div class="subject-grid" id="subjectsContainer"></div>
-    </section>
-
-    <!-- 2. SUBJECT NOTE & CLASS NOTE SUB-VIEW (2 Buttons) -->
-    <section id="view-notes-hub" class="panel hidden">
-      <div class="panel-header">
-        <div>
-          <h2 class="panel-title">Subject Note &amp; Class Note (<span id="notesHubSemLabel">1st</span>)</h2>
-        </div>
-        <button type="button" class="btn-back" data-nav="home">← Back Home</button>
-      </div>
-      <div class="hub-grid">
-        <button type="button" class="hub-btn hub-btn-blue" data-nav="class-notes">
-          <span class="red-btn-icon">📒</span>
-          <span>
-            <span class="red-btn-title">1. Class Note</span>
-            <span class="red-btn-sub" id="classNoteCountHint">Image &amp; PDF class lecture notes</span>
-          </span>
-        </button>
-
-        <button type="button" class="hub-btn hub-btn-purple" data-nav="vip-notes">
-          <span class="red-btn-icon">⭐</span>
-          <span>
-            <span class="red-btn-title">2. VIP Subject Note</span>
-            <span class="red-btn-sub" id="vipNoteCountHint">Exam-ready Image &amp; PDF subject notes</span>
-          </span>
-        </button>
-      </div>
-    </section>
-
-    <!-- SUB-VIEW 2A: CLASS NOTE VIEW -->
-    <section id="view-class-notes" class="panel hidden">
-      <div class="panel-header">
-        <div>
-          <h2 class="panel-title">Class Note (<span id="classNotesSemLabel">1st</span>)</h2>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-outline" data-nav="vip-notes">⭐ VIP Subject Note</button>
-          <button type="button" class="btn-back" data-nav="notes-hub">← Back</button>
-        </div>
-      </div>
-      <div class="subject-grid" id="classNotesContainer"></div>
-    </section>
-
-    <!-- SUB-VIEW 2B: VIP SUBJECT NOTE VIEW -->
-    <section id="view-vip-notes" class="panel hidden">
-      <div class="panel-header">
-        <div>
-          <h2 class="panel-title">VIP Subject Note (<span id="vipNotesSemLabel">1st</span>)</h2>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-outline" data-nav="class-notes">📒 Class Note</button>
-          <button type="button" class="btn-back" data-nav="notes-hub">← Back</button>
-        </div>
-      </div>
-      <div class="subject-grid" id="vipNotesContainer"></div>
-    </section>
-
-    <!-- 3. SEMESTER SELECTOR VIEW -->
-    <section id="view-semester" class="panel hidden">
-      <div class="panel-header">
-        <h2 class="panel-title">Select Semester (1st – 8th)</h2>
-        <button type="button" class="btn-back" data-nav="home">← Back Home</button>
-      </div>
-      <div class="sem-grid" id="semesterGrid"></div>
-    </section>
-
-    <!-- 4. CLASS ROUTINE VIEW -->
-    <section id="view-routine" class="panel hidden">
-      <div class="panel-header">
-        <h2 class="panel-title">Class Routine (<span id="routineSemLabel">1st</span>)</h2>
-        <button type="button" class="btn-back" data-nav="home">← Back Home</button>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Day</th>
-              <th>Time</th>
-              <th>Subject</th>
-              <th>Room</th>
-              <th>Instructor</th>
-            </tr>
-          </thead>
-          <tbody id="routineTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 5. DEVELOPER INFO VIEW -->
-    <section id="view-developer" class="panel hidden">
-      <div class="panel-header">
-        <h2 class="panel-title">Developer Info</h2>
-        <button type="button" class="btn-back" data-nav="home">← Back Home</button>
-      </div>
-      <div class="dev-card">
-        <div class="dev-row">
-          <span class="dev-label">Name</span>
-          <span class="dev-val">NiKKON</span>
-        </div>
-        <div class="dev-row">
-          <span class="dev-label">Department / Role</span>
-          <span class="dev-val">CSE Student</span>
-        </div>
-        <div class="dev-row">
-          <span class="dev-label">Institution</span>
-          <span class="dev-val">Northbengal Institute of Development Studies</span>
-        </div>
-        <div class="dev-row">
-          <span class="dev-label">App Architecture</span>
-          <span class="dev-val">Installable Offline-First PWA (JSON + Service Worker)</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. EDIT / CONTROL PANEL VIEW (PIN Protected: nikkon2026) -->
-    <section id="view-control" class="panel hidden">
-      <div class="panel-header">
-        <h2 class="panel-title">Edit / Control Panel</h2>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-outline" id="lockPanelBtn">🔒 Lock Panel</button>
-          <button type="button" class="btn-back" data-nav="home">← Back Home</button>
-        </div>
-      </div>
-
-      <div class="admin-toolbar">
-        <div>
-          <strong>Editing Semester:</strong>
-          <select id="adminSemSelect" class="form-control" style="display:inline-block; width:auto; margin-left:8px;"></select>
-        </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn-green" id="downloadJsonBtn">⬇ Download data.json (For GitHub)</button>
-          <button type="button" class="btn-outline" id="syncSharedBtn">🔄 Reload Shared data.json</button>
-          <button type="button" class="btn-outline" id="resetLocalBtn">♻ Reset Local Edits</button>
-        </div>
-      </div>
-
-      <div class="admin-grid">
-        <!-- BOX 1: Subject List (Add & Edit) -->
-        <div class="admin-box">
-          <h3>1. Subject List (Add / Edit)</h3>
-          <div id="subjectEditBanner" class="editing-banner hidden">
-            <span id="subjectEditLabel">Editing Subject</span>
-            <button type="button" class="btn-outline" id="cancelSubjectEditBtn" style="padding:3px 8px; font-size:0.75rem;">Cancel</button>
+        <div class="card" style="background:#f8fafc;">
+          <h4>Add / Edit Subject</h4>
+          <input type="hidden" id="subEditId" />
+          <label>Semester</label>
+          <select id="subSem"></select>
+          <label>Subject Code</label>
+          <input id="subCode" placeholder="CSE-1101" />
+          <label>Subject Name</label>
+          <input id="subName" placeholder="Structured Programming" />
+          <label>Topics</label>
+          <textarea id="subTopics" rows="2"></textarea>
+          <div class="row">
+            <button class="btn" id="saveSubBtn" type="button">Save Subject</button>
+            <button class="btn ghost" id="resetSubBtn" type="button">Clear</button>
           </div>
-          <form id="addSubjectForm">
-            <div class="form-group">
-              <label for="subCodeInput">Subject Code</label>
-              <input id="subCodeInput" class="form-control" type="text" placeholder="e.g., CSE-1101" required />
-            </div>
-            <div class="form-group">
-              <label for="subTitleInput">Subject Name (shown in Blue #1d4ed8)</label>
-              <input id="subTitleInput" class="form-control" type="text" placeholder="e.g., SPL" required />
-            </div>
-            <div class="form-group">
-              <label for="subTopicsInput">Topics / Syllabus Summary</label>
-              <textarea id="subTopicsInput" class="form-control" placeholder="Write key topics, chapters, and formulas..." required></textarea>
-            </div>
-            <button type="submit" class="btn-blue" id="saveSubjectBtn">+ Save Subject</button>
-          </form>
-
-          <div class="admin-list-title">Existing Subjects</div>
-          <div class="admin-list" id="adminSubjectList"></div>
         </div>
 
-        <!-- BOX 2: Class Note & VIP Subject Note (Add, Edit & GitHub Upload) -->
-        <div class="admin-box">
-          <h3>2. Class Note &amp; VIP Subject Note</h3>
-          <div id="noteEditBanner" class="editing-banner hidden">
-            <span id="noteEditLabel">Editing Note</span>
-            <button type="button" class="btn-outline" id="cancelNoteEditBtn" style="padding:3px 8px; font-size:0.75rem;">Cancel</button>
+        <div class="card" style="background:#f8fafc;">
+          <h4>Add / Edit Note (Class Note or VIP Subject Note)</h4>
+          <input type="hidden" id="noteEditId" />
+          <label>Category</label>
+          <select id="noteCategory">
+            <option value="classNotes">Class Note</option>
+            <option value="vipSubjectNotes">VIP Subject Note</option>
+          </select>
+          <label>Semester</label>
+          <select id="noteSem"></select>
+          <label>Title</label>
+          <input id="noteTitle" placeholder="Nodal Analysis · EEC" />
+          <label>File Type</label>
+          <select id="noteType">
+            <option value="image">Image (.jpg, .jpeg, .png, .webp, .gif)</option>
+            <option value="pdf">PDF (.pdf)</option>
+          </select>
+          <label>File Path (auto-filled or edit manually)</label>
+          <input id="notePath" placeholder="./notes/example.png" />
+
+          <div class="row">
+            <button class="btn ghost" id="pickFileBtn" type="button">Add Image / PDF</button>
+            <button class="btn success" id="uploadFileBtn" type="button">Upload File to GitHub</button>
+            <button class="btn danger" id="clearFileBtn" type="button">Clear</button>
           </div>
-          <form id="addNoteForm">
-            <div class="form-group">
-              <label for="noteCategoryInput">Note Section</label>
-              <select id="noteCategoryInput" class="form-control">
-                <option value="classNotes">Class Note</option>
-                <option value="vipSubjectNotes">VIP Subject Note</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="noteTitleInput">Note Title</label>
-              <input id="noteTitleInput" class="form-control" type="text" placeholder="e.g., Lecture 01 — Pointers" required />
-            </div>
-            <div class="form-group">
-              <label for="noteSubjectInput">Subject Name</label>
-              <input id="noteSubjectInput" class="form-control" type="text" list="semesterSubjectSuggestions" placeholder="e.g., SPL" required />
-              <datalist id="semesterSubjectSuggestions"></datalist>
-            </div>
-            <div class="form-group">
-              <label for="noteTopicsInput">Topics / Description</label>
-              <textarea id="noteTopicsInput" class="form-control" placeholder="Key topics covered in this image or PDF note..." required></textarea>
-            </div>
-            <div class="form-group">
-              <label for="noteTypeInput">File Type</label>
-              <select id="noteTypeInput" class="form-control">
-                <option value="image">Image (.jpg, .jpeg, .png, .webp, .gif)</option>
-                <option value="pdf">PDF (.pdf)</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="noteFileUrlInput">File Path (auto-filled or edit manually)</label>
-              <input id="noteFileUrlInput" class="form-control" type="text" placeholder="./notes/1735...-note.pdf" />
-            </div>
+          <input type="file" id="fileInput" accept="image/*,application/pdf,.pdf" class="hidden" />
+          <div id="filePreview"></div>
+          <div id="uploadMsg"></div>
 
-            <!-- Image & PDF Picker + GitHub Upload -->
-            <div class="image-upload-box">
-              <input id="noteFileInput" type="file" accept="image/*,application/pdf,.pdf" class="hidden" />
-              <div class="image-upload-actions">
-                <button type="button" class="btn-outline" id="addNoteFileBtn">📎 Add Image / PDF</button>
-                <button type="button" class="btn-green hidden" id="uploadGithubBtn">☁️ Upload File to GitHub</button>
-                <button type="button" class="btn-danger-sm hidden" id="clearNoteFileBtn">Clear</button>
-              </div>
-              <div id="filePreviewWrap" class="image-preview-wrap hidden">
-                <img id="imagePreviewThumb" class="image-preview-thumb hidden" alt="Selected note preview" />
-                <div id="pdfPreviewBadge" class="pdf-preview-badge hidden">📄<br />PDF</div>
-                <div class="image-preview-meta">
-                  <div id="filePreviewName" style="font-weight:700;"></div>
-                  <div id="filePreviewPath" style="color:#475569;"></div>
-                </div>
-              </div>
-              <div id="uploadStatusText" class="upload-status hidden"></div>
-            </div>
-
-            <!-- GitHub Upload Settings (Admin Only) -->
-            <details class="gh-settings" id="ghSettingsDetails">
-              <summary>⚙️ GitHub Upload Settings (Admin Only)</summary>
-              <div class="gh-settings-body">
-                <div class="form-group" style="margin-bottom:6px;">
-                  <label for="ghTokenInput">GitHub Fine-grained Personal Access Token</label>
-                  <div class="gh-token-row">
-                    <input
-                      id="ghTokenInput"
-                      class="form-control"
-                      type="password"
-                      placeholder="github_pat_..."
-                      autocomplete="off"
-                    />
-                    <button type="button" class="btn-blue" id="saveGhTokenBtn">Save</button>
-                    <button type="button" class="btn-outline" id="clearGhTokenBtn">Clear</button>
-                  </div>
-                </div>
-                <p style="font-size:0.75rem; color:#475569;">
-                  Saved only in this browser's <code>localStorage</code> (<code>nikkon_gh_token</code>) — never exported to <code>data.json</code>. Target: <code>Mahfujm06/nikkon-cse-pwa</code> (<code>main</code>).
-                </p>
-              </div>
-            </details>
-
-            <button type="submit" class="btn-blue" id="saveNoteBtn">+ Save Note</button>
-          </form>
-
-          <div class="admin-list-title">Existing Class Notes</div>
-          <div class="admin-list" id="adminClassNotesList"></div>
-
-          <div class="admin-list-title">Existing VIP Subject Notes</div>
-          <div class="admin-list" id="adminVipNotesList"></div>
+          <div class="row" style="margin-top:10px;">
+            <button class="btn" id="saveNoteBtn" type="button">Save / Update Note</button>
+            <button class="btn ghost" id="resetNoteBtn" type="button">Reset Note Form</button>
+          </div>
         </div>
 
-        <!-- BOX 3: Class Routine -->
-        <div class="admin-box">
-          <h3>3. Class Routine</h3>
-          <form id="addRoutineForm">
-            <div class="form-group">
-              <label for="rtDayInput">Day</label>
-              <select id="rtDayInput" class="form-control">
-                <option>Sunday</option>
-                <option>Monday</option>
-                <option>Tuesday</option>
-                <option>Wednesday</option>
-                <option>Thursday</option>
-                <option>Saturday</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="rtTimeInput">Time</label>
-              <input id="rtTimeInput" class="form-control" type="text" placeholder="09:00 AM - 10:00 AM" required />
-            </div>
-            <div class="form-group">
-              <label for="rtSubInput">Subject</label>
-              <input id="rtSubInput" class="form-control" type="text" placeholder="SPL / EEC / Calculus" required />
-            </div>
-            <div class="form-group">
-              <label for="rtRoomInput">Room</label>
-              <input id="rtRoomInput" class="form-control" type="text" placeholder="Lab-201" required />
-            </div>
-            <div class="form-group">
-              <label for="rtTeacherInput">Instructor</label>
-              <input id="rtTeacherInput" class="form-control" type="text" placeholder="Lecturer Name" required />
-            </div>
-            <button type="submit" class="btn-blue">+ Save Routine Slot</button>
-          </form>
-
-          <div class="admin-list-title">Existing Routine Slots</div>
-          <div class="admin-list" id="adminRoutineList"></div>
+        <div class="card" style="background:#f8fafc;">
+          <h4>GitHub Upload Settings (Admin Only)</h4>
+          <label>GitHub Owner</label>
+          <input id="ghOwner" placeholder="YOUR_GITHUB_USERNAME" />
+          <label>GitHub Repo</label>
+          <input id="ghRepo" placeholder="nikkon-cse-pwa-v2" />
+          <label>Branch</label>
+          <input id="ghBranch" value="main" />
+          <label>Fine-grained PAT (Contents: Read and write)</label>
+          <input type="password" id="ghToken" placeholder="github_pat_..." />
+          <div class="row">
+            <button class="btn" id="saveGhBtn" type="button">Save GitHub Settings</button>
+            <button class="btn danger" id="clearGhBtn" type="button">Clear Token</button>
+          </div>
         </div>
+
+        <h4>Existing Class Notes</h4>
+        <div id="adminClassNotes"></div>
+        <h4>Existing VIP Subject Notes</h4>
+        <div id="adminVipNotes"></div>
       </div>
     </section>
   </main>
 
-  <!-- PIN Unlock Modal -->
-  <div id="pinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
-    <div class="modal-card">
-      <h3 id="pinModalTitle">Unlock Edit / Control Panel</h3>
-      <p>Enter developer PIN to access the Edit / Control Panel.</p>
-      <form id="pinForm">
-        <div class="form-group">
-          <label for="pinInput">PIN</label>
-          <input id="pinInput" class="form-control" type="password" placeholder="Enter PIN" autocomplete="off" required />
-        </div>
-        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:12px;">
-          <button type="button" class="btn-outline" id="pinCancelBtn">Cancel</button>
-          <button type="submit" class="btn-blue">Unlock</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Note Reader Modal -->
-  <div id="noteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card" style="max-width:560px;">
-      <h3 id="noteModalTitle" style="color:#1d4ed8;"></h3>
-      <p id="noteModalCode" style="font-weight:700;"></p>
-      <div id="noteModalBody" class="note-box" style="max-height:50vh; overflow-y:auto; margin-bottom:14px;"></div>
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn-back" id="noteModalClose">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Image Viewer Modal -->
-  <div id="imageModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="imageModalTitle">
-    <div class="modal-card" style="max-width:720px;">
-      <h3 id="imageModalTitle" style="color:#1d4ed8; margin-bottom:10px;">Note Image</h3>
-      <img id="imageModalImg" class="image-modal-img" alt="Full size note image" />
-      <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-        <a id="imageModalOpenLink" class="btn-outline" href="#" target="_blank" rel="noopener">Open Original</a>
-        <button type="button" class="btn-back" id="imageModalClose">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- PDF Viewer Modal -->
-  <div id="pdfModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
-    <div class="modal-card" style="max-width:780px;">
-      <h3 id="pdfModalTitle" style="color:#1d4ed8; margin-bottom:10px;">PDF Note</h3>
-      <iframe id="pdfModalFrame" class="pdf-modal-frame" title="PDF Viewer"></iframe>
-      <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-        <a id="pdfModalOpenLink" class="btn-blue" href="#" target="_blank" rel="noopener">Open PDF in New Tab</a>
-        <button type="button" class="btn-back" id="pdfModalClose">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast hidden"></div>
-
   <script>
-    (function () {
-      "use strict";
+    const PIN_CODE = "Nikkon#9$40!!";
+    const SEMESTERS = [
+      "1st Semester", "2nd Semester", "3rd Semester", "4th Semester",
+      "5th Semester", "6th Semester", "7th Semester", "8th Semester"
+    ];
 
-      const SEMESTERS = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th"];
-      const STORAGE_SHARED_CACHE = "nikkon_shared_data_cache_v1";
-      const STORAGE_LOCAL_EDITS = "nikkon_local_edits_v1";
-      const STORAGE_ACTIVE_SEM = "nikkon_active_semester_v1";
-      const STORAGE_GH_TOKEN = "nikkon_gh_token";
-      const GITHUB_REPO = "Mahfujm06/nikkon-cse-pwa";
-      const GITHUB_BRANCH = "main";
-      const UNLOCK_PIN = "nikkon2026";
+    let state = {
+      semester: "1st Semester",
+      subjects: [],
+      classNotes: [],
+      vipSubjectNotes: [],
+      routine: [],
+      activeNoteTab: "classNotes",
+      unlocked: false,
+      ghOwner: localStorage.getItem("nikkon_gh_owner") || "YOUR_GITHUB_USERNAME",
+      ghRepo: localStorage.getItem("nikkon_gh_repo") || "nikkon-cse-pwa-v2",
+      ghBranch: localStorage.getItem("nikkon_gh_branch") || "main",
+      ghToken: localStorage.getItem("nikkon_gh_token") || ""
+    };
 
-      const VALID_ALL_EXTS = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".pdf"];
+    let pickedFileBuffer = null;
+    let pickedFileName = "";
+    let pickedFileMime = "";
+    let logoTaps = 0;
+    let deferredPrompt = null;
 
-      const FALLBACK_DATA = {
-        appName: "NiKKON",
-        updatedAt: "2026-12-29",
-        semesters: {
-          "1st": {
-            subjects: [
-              {
-                id: "1st-spl",
-                title: "SPL",
-                code: "CSE-1101",
-                topics: "C Programming fundamentals: data types, loops, arrays, functions, pointers, structures, and file I/O."
-              },
-              {
-                id: "1st-eec",
-                title: "EEC",
-                code: "EEE-1103",
-                topics: "Ohm's Law, KVL, KCL, Thevenin & Norton theorems, diodes, BJT biasing, and basic op-amp circuits."
-              },
-              {
-                id: "1st-physics",
-                title: "Physics",
-                code: "PHY-1105",
-                topics: "Waves & oscillations, physical optics, interference, diffraction, quantum mechanics basics, and semiconductors."
-              },
-              {
-                id: "1st-calculus",
-                title: "Calculus",
-                code: "MAT-1107",
-                topics: "Limits, continuity, derivatives, Taylor/Maclaurin series, integration techniques, and area/volume applications."
-              },
-              {
-                id: "1st-english",
-                title: "English",
-                code: "ENG-1109",
-                topics: "Technical report writing, grammar essentials, academic reading comprehension, and presentation skills."
-              }
-            ],
-            classNotes: [],
-            vipSubjectNotes: [],
-            routine: [
-              { day: "Sunday", time: "09:00 AM - 10:15 AM", subject: "SPL", room: "CSE-101", instructor: "Faculty (CSE)" },
-              { day: "Sunday", time: "10:30 AM - 11:45 AM", subject: "Calculus", room: "Room-204", instructor: "Faculty (Math)" },
-              { day: "Monday", time: "09:00 AM - 10:15 AM", subject: "EEC", room: "EEE-Lab", instructor: "Faculty (EEE)" },
-              { day: "Tuesday", time: "11:00 AM - 12:15 PM", subject: "Physics", room: "Phy-102", instructor: "Faculty (Phy)" },
-              { day: "Wednesday", time: "10:30 AM - 11:45 AM", subject: "English", room: "Room-108", instructor: "Faculty (Eng)" }
-            ]
-          }
-        }
-      };
+    function sanitizeName(name) {
+      return name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    }
 
-      function normalizeSubject(sub, sem, idx) {
-        return {
-          id: sub && sub.id ? String(sub.id) : `${sem}-sub-${idx}-${Date.now()}`,
-          code: sub && sub.code ? String(sub.code) : "CSE",
-          title: sub && sub.title ? String(sub.title) : "Untitled Subject",
-          topics: sub && (sub.topics || sub.notes) ? String(sub.topics || sub.notes) : ""
-        };
+    function normalizePath(raw, isPdf) {
+      let clean = (raw || "").trim().replace(/^\/+/, "");
+      if (!clean.startsWith("./")) {
+        clean = clean.startsWith("notes/") ? "./" + clean : "./notes/" + clean;
       }
-
-      function normalizeNoteItem(item, sem, idx, prefix) {
-        const url = item && (item.fileUrl || item.noteUrl) ? String(item.fileUrl || item.noteUrl).trim() : "";
-        let type = item && item.noteType ? String(item.noteType).toLowerCase() : "";
-        if (type !== "image" && type !== "pdf") {
-          type = isPdfPath(url) ? "pdf" : "image";
-        }
-        return {
-          id: item && item.id ? String(item.id) : `${sem}-${prefix}-${idx}-${Date.now()}`,
-          title: item && item.title ? String(item.title) : "Untitled Note",
-          subject: item && item.subject ? String(item.subject) : "General",
-          topics: item && (item.topics || item.notes) ? String(item.topics || item.notes) : "",
-          noteType: type,
-          fileUrl: url
-        };
+      if (isPdf && !clean.toLowerCase().endsWith(".pdf")) {
+        clean += ".pdf";
       }
+      return clean;
+    }
 
-      function normalizeRoutineItem(slot) {
-        return {
-          day: slot && slot.day ? String(slot.day) : "",
-          time: slot && slot.time ? String(slot.time) : "",
-          subject: slot && slot.subject ? String(slot.subject) : "",
-          room: slot && slot.room ? String(slot.room) : "",
-          instructor: slot && slot.instructor ? String(slot.instructor) : ""
-        };
+    function mergeContentFromDataJson(json) {
+      if (!json || typeof json !== "object") return;
+      state.subjects = Array.isArray(json.subjects) ? json.subjects : state.subjects;
+      state.classNotes = Array.isArray(json.classNotes) ? json.classNotes : state.classNotes;
+      state.vipSubjectNotes = Array.isArray(json.vipSubjectNotes) ? json.vipSubjectNotes : state.vipSubjectNotes;
+      state.routine = Array.isArray(json.routine) ? json.routine : state.routine;
+      if (typeof json.semester === "string" && SEMESTERS.includes(json.semester)) {
+        state.semester = json.semester;
       }
+    }
 
-      // CRITICAL: Only merge semester content arrays (subjects, classNotes, vipSubjectNotes, routine).
-      // Never touch navigation buttons, tab order, or UI layout.
-      function mergeSafeContentData(raw) {
-        const safeResult = {
-          appName: "NiKKON",
-          updatedAt: raw && typeof raw === "object" && raw.updatedAt ? String(raw.updatedAt) : new Date().toISOString().slice(0, 10),
-          semesters: {}
-        };
-
-        const rawSemesters = raw && typeof raw === "object" && raw.semesters && typeof raw.semesters === "object"
-          ? raw.semesters
-          : {};
-
-        SEMESTERS.forEach((sem) => {
-          const src = rawSemesters[sem] && typeof rawSemesters[sem] === "object" ? rawSemesters[sem] : {};
-          safeResult.semesters[sem] = {
-            subjects: Array.isArray(src.subjects) ? src.subjects.map((item, i) => normalizeSubject(item, sem, i)) : [],
-            classNotes: Array.isArray(src.classNotes) ? src.classNotes.map((item, i) => normalizeNoteItem(item, sem, i, "cn")) : [],
-            vipSubjectNotes: Array.isArray(src.vipSubjectNotes) ? src.vipSubjectNotes.map((item, i) => normalizeNoteItem(item, sem, i, "vip")) : [],
-            routine: Array.isArray(src.routine) ? src.routine.map(normalizeRoutineItem) : []
-          };
-        });
-
-        if (safeResult.semesters["1st"].subjects.length === 0) {
-          safeResult.semesters["1st"].subjects = JSON.parse(JSON.stringify(FALLBACK_DATA.semesters["1st"].subjects));
-        }
-
-        return safeResult;
-      }
-
-      let appData = mergeSafeContentData(FALLBACK_DATA);
-      let activeSemester = localStorage.getItem(STORAGE_ACTIVE_SEM) || "1st";
-      if (!SEMESTERS.includes(activeSemester)) activeSemester = "1st";
-
-      let isControlUnlocked = false;
-      let logoTapCount = 0;
-      let logoTapTimer = null;
-      let deferredInstallPrompt = null;
-
-      // In-memory buffered file state (prevents Android permission expiry)
-      let selectedFileObj = null;
-      let selectedFileBase64 = null;
-      let selectedFilePreviewUrl = null;
-
-      // Edit tracking state
-      let editingSubjectId = null;
-      let editingNoteId = null;
-      let editingNoteOriginalCategory = null;
-
-      // DOM References
-      const views = {
-        home: document.getElementById("view-home"),
-        subjects: document.getElementById("view-subjects"),
-        "notes-hub": document.getElementById("view-notes-hub"),
-        "class-notes": document.getElementById("view-class-notes"),
-        "vip-notes": document.getElementById("view-vip-notes"),
-        semester: document.getElementById("view-semester"),
-        routine: document.getElementById("view-routine"),
-        developer: document.getElementById("view-developer"),
-        control: document.getElementById("view-control")
-      };
-
-      const activeSemBadge = document.getElementById("activeSemBadge");
-      const heroSemPill = document.getElementById("heroSemPill");
-      const syncPill = document.getElementById("syncPill");
-      const netDot = document.getElementById("netDot");
-      const netLabel = document.getElementById("netLabel");
-      const topHomeBtn = document.getElementById("topHomeBtn");
-      const installAppBtn = document.getElementById("installAppBtn");
-      const btnSubHint = document.getElementById("btnSubHint");
-
-      const subjectsSemLabel = document.getElementById("subjectsSemLabel");
-      const notesHubSemLabel = document.getElementById("notesHubSemLabel");
-      const classNotesSemLabel = document.getElementById("classNotesSemLabel");
-      const vipNotesSemLabel = document.getElementById("vipNotesSemLabel");
-      const routineSemLabel = document.getElementById("routineSemLabel");
-      const classNoteCountHint = document.getElementById("classNoteCountHint");
-      const vipNoteCountHint = document.getElementById("vipNoteCountHint");
-
-      const subjectsContainer = document.getElementById("subjectsContainer");
-      const classNotesContainer = document.getElementById("classNotesContainer");
-      const vipNotesContainer = document.getElementById("vipNotesContainer");
-      const semesterGrid = document.getElementById("semesterGrid");
-      const routineTableBody = document.getElementById("routineTableBody");
-
-      const adminSemSelect = document.getElementById("adminSemSelect");
-      const adminSubjectList = document.getElementById("adminSubjectList");
-      const adminClassNotesList = document.getElementById("adminClassNotesList");
-      const adminVipNotesList = document.getElementById("adminVipNotesList");
-      const adminRoutineList = document.getElementById("adminRoutineList");
-      const semesterSubjectSuggestions = document.getElementById("semesterSubjectSuggestions");
-
-      // Subject Form
-      const addSubjectForm = document.getElementById("addSubjectForm");
-      const subCodeInput = document.getElementById("subCodeInput");
-      const subTitleInput = document.getElementById("subTitleInput");
-      const subTopicsInput = document.getElementById("subTopicsInput");
-      const saveSubjectBtn = document.getElementById("saveSubjectBtn");
-      const subjectEditBanner = document.getElementById("subjectEditBanner");
-      const subjectEditLabel = document.getElementById("subjectEditLabel");
-      const cancelSubjectEditBtn = document.getElementById("cancelSubjectEditBtn");
-
-      // Note Form & File Upload
-      const addNoteForm = document.getElementById("addNoteForm");
-      const noteCategoryInput = document.getElementById("noteCategoryInput");
-      const noteTitleInput = document.getElementById("noteTitleInput");
-      const noteSubjectInput = document.getElementById("noteSubjectInput");
-      const noteTopicsInput = document.getElementById("noteTopicsInput");
-      const noteTypeInput = document.getElementById("noteTypeInput");
-      const noteFileUrlInput = document.getElementById("noteFileUrlInput");
-      const saveNoteBtn = document.getElementById("saveNoteBtn");
-      const noteEditBanner = document.getElementById("noteEditBanner");
-      const noteEditLabel = document.getElementById("noteEditLabel");
-      const cancelNoteEditBtn = document.getElementById("cancelNoteEditBtn");
-
-      const noteFileInput = document.getElementById("noteFileInput");
-      const addNoteFileBtn = document.getElementById("addNoteFileBtn");
-      const uploadGithubBtn = document.getElementById("uploadGithubBtn");
-      const clearNoteFileBtn = document.getElementById("clearNoteFileBtn");
-      const filePreviewWrap = document.getElementById("filePreviewWrap");
-      const imagePreviewThumb = document.getElementById("imagePreviewThumb");
-      const pdfPreviewBadge = document.getElementById("pdfPreviewBadge");
-      const filePreviewName = document.getElementById("filePreviewName");
-      const filePreviewPath = document.getElementById("filePreviewPath");
-      const uploadStatusText = document.getElementById("uploadStatusText");
-
-      const ghTokenInput = document.getElementById("ghTokenInput");
-      const saveGhTokenBtn = document.getElementById("saveGhTokenBtn");
-      const clearGhTokenBtn = document.getElementById("clearGhTokenBtn");
-
-      // Modals
-      const pinModal = document.getElementById("pinModal");
-      const pinForm = document.getElementById("pinForm");
-      const pinInput = document.getElementById("pinInput");
-      const pinCancelBtn = document.getElementById("pinCancelBtn");
-
-      const noteModal = document.getElementById("noteModal");
-      const noteModalTitle = document.getElementById("noteModalTitle");
-      const noteModalCode = document.getElementById("noteModalCode");
-      const noteModalBody = document.getElementById("noteModalBody");
-      const noteModalClose = document.getElementById("noteModalClose");
-
-      const imageModal = document.getElementById("imageModal");
-      const imageModalTitle = document.getElementById("imageModalTitle");
-      const imageModalImg = document.getElementById("imageModalImg");
-      const imageModalOpenLink = document.getElementById("imageModalOpenLink");
-      const imageModalClose = document.getElementById("imageModalClose");
-
-      const pdfModal = document.getElementById("pdfModal");
-      const pdfModalTitle = document.getElementById("pdfModalTitle");
-      const pdfModalFrame = document.getElementById("pdfModalFrame");
-      const pdfModalOpenLink = document.getElementById("pdfModalOpenLink");
-      const pdfModalClose = document.getElementById("pdfModalClose");
-
-      const toastEl = document.getElementById("toast");
-      let toastTimer = null;
-
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.remove("hidden");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 2600);
-      }
-
-      // Network Status UI
-      function updateOnlineStatus() {
-        const online = navigator.onLine;
-        netDot.classList.toggle("offline", !online);
-        netLabel.textContent = online ? "Online" : "Offline";
-      }
-      window.addEventListener("online", updateOnlineStatus);
-      window.addEventListener("offline", updateOnlineStatus);
-      updateOnlineStatus();
-
-      // Offline / Shared Sync (Content-only merge; never mutates navigation or UI layout)
-      async function loadSharedData() {
-        syncPill.textContent = "Sync: Loading...";
-        let shared = null;
-
-        try {
-          const response = await fetch("./data.json", { cache: "no-store" });
-          if (!response.ok) throw new Error("HTTP " + response.status);
-          shared = await response.json();
-          localStorage.setItem(STORAGE_SHARED_CACHE, JSON.stringify(shared));
-          syncPill.textContent = "Sync: Live data.json";
-        } catch (err) {
-          if ("caches" in window) {
-            try {
-              const cachedResp = await caches.match("./data.json");
-              if (cachedResp) {
-                shared = await cachedResp.json();
-                syncPill.textContent = "Sync: SW Cache";
-              }
-            } catch (_) {}
-          }
-          if (!shared) {
-            try {
-              const lsShared = localStorage.getItem(STORAGE_SHARED_CACHE);
-              if (lsShared) {
-                shared = JSON.parse(lsShared);
-                syncPill.textContent = "Sync: Offline Cache";
-              }
-            } catch (_) {}
-          }
-        }
-
-        const localEditsRaw = localStorage.getItem(STORAGE_LOCAL_EDITS);
-        if (localEditsRaw) {
-          try {
-            appData = mergeSafeContentData(JSON.parse(localEditsRaw));
-            syncPill.textContent = "Sync: Local Edits Active";
-          } catch (_) {
-            appData = mergeSafeContentData(shared || FALLBACK_DATA);
-          }
-        } else {
-          appData = mergeSafeContentData(shared || FALLBACK_DATA);
-          if (!shared) syncPill.textContent = "Sync: Built-in Default";
-        }
-
+    async function loadSharedDataJson(showToast = false) {
+      try {
+        const res = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        mergeContentFromDataJson(json);
         renderAll();
+        if (showToast) alert("Shared data.json synced (navigation layout preserved).");
+      } catch (err) {
+        if (showToast) alert(`Failed to reload data.json: ${err.message}`);
       }
+    }
 
-      function saveLocalEdits() {
-        appData.updatedAt = new Date().toISOString().slice(0, 10);
-        localStorage.setItem(STORAGE_LOCAL_EDITS, JSON.stringify(appData));
-        syncPill.textContent = "Sync: Local Edits Saved";
-      }
-
-      // Navigation (Button 6 triggers PIN modal if not yet unlocked)
-      function openPinModal() {
-        pinInput.value = "";
-        pinModal.classList.remove("hidden");
-        setTimeout(() => pinInput.focus(), 60);
-      }
-
-      function navigateTo(viewName) {
-        if (viewName === "control" && !isControlUnlocked) {
-          openPinModal();
-          return;
-        }
-        if (!views[viewName]) return;
-        Object.keys(views).forEach((key) => {
-          views[key].classList.toggle("hidden", key !== viewName);
-        });
-        topHomeBtn.classList.toggle("hidden", viewName === "home");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      document.addEventListener("click", (e) => {
-        const navBtn = e.target.closest("[data-nav]");
-        if (navBtn) {
-          navigateTo(navBtn.getAttribute("data-nav"));
-        }
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach((el) => el.classList.add("hidden"));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
       });
+    }
 
-      topHomeBtn.addEventListener("click", () => navigateTo("home"));
-
-      // 5-Tap Logo Unlock shortcut + Button 6 click -> PIN "nikkon2026"
-      function handleLogoTap() {
-        logoTapCount += 1;
-        clearTimeout(logoTapTimer);
-        logoTapTimer = setTimeout(() => {
-          logoTapCount = 0;
-        }, 2500);
-
-        if (logoTapCount >= 5) {
-          logoTapCount = 0;
-          if (isControlUnlocked) {
-            navigateTo("control");
-            return;
-          }
-          openPinModal();
-        }
-      }
-
-      document.getElementById("topbarLogoBtn").addEventListener("click", handleLogoTap);
-      document.getElementById("heroLogoBtn").addEventListener("click", handleLogoTap);
-
-      pinCancelBtn.addEventListener("click", () => {
-        pinModal.classList.add("hidden");
-      });
-
-      pinModal.addEventListener("click", (e) => {
-        if (e.target === pinModal) pinModal.classList.add("hidden");
-      });
-
-      pinForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (pinInput.value.trim() === UNLOCK_PIN) {
-          isControlUnlocked = true;
-          pinModal.classList.add("hidden");
-          showToast("Control Panel unlocked!");
-          navigateTo("control");
-        } else {
-          showToast("Incorrect PIN.");
-          pinInput.select();
-        }
-      });
-
-      document.getElementById("lockPanelBtn").addEventListener("click", () => {
-        isControlUnlocked = false;
-        navigateTo("home");
-        showToast("Control Panel locked.");
-      });
-
-      // File Type Helpers
-      function isImagePath(url) {
-        if (!url) return false;
-        const cleanUrl = String(url).trim().split(/[?#]/)[0].toLowerCase();
-        return /\.(jpg|jpeg|png|webp|gif)$/.test(cleanUrl);
-      }
-
-      function isPdfPath(url) {
-        if (!url) return false;
-        const cleanUrl = String(url).trim().split(/[?#]/)[0].toLowerCase();
-        return /\.pdf$/.test(cleanUrl);
-      }
-
-      function openImageModal(src, title) {
-        imageModalTitle.textContent = title ? `${title} — Image Note` : "Image Note";
-        imageModalImg.src = src;
-        imageModalOpenLink.href = src;
-        imageModal.classList.remove("hidden");
-      }
-
-      function openPdfModal(src, title) {
-        pdfModalTitle.textContent = title ? `${title} — PDF Note` : "PDF Note";
-        pdfModalFrame.src = src;
-        pdfModalOpenLink.href = src;
-        pdfModal.classList.remove("hidden");
-      }
-
-      imageModalClose.addEventListener("click", () => {
-        imageModal.classList.add("hidden");
-        imageModalImg.src = "";
-      });
-      imageModal.addEventListener("click", (e) => {
-        if (e.target === imageModal) {
-          imageModal.classList.add("hidden");
-          imageModalImg.src = "";
-        }
-      });
-
-      pdfModalClose.addEventListener("click", () => {
-        pdfModal.classList.add("hidden");
-        pdfModalFrame.src = "";
-      });
-      pdfModal.addEventListener("click", (e) => {
-        if (e.target === pdfModal) {
-          pdfModal.classList.add("hidden");
-          pdfModalFrame.src = "";
-        }
-      });
-
-      noteModalClose.addEventListener("click", () => noteModal.classList.add("hidden"));
-      noteModal.addEventListener("click", (e) => {
-        if (e.target === noteModal) noteModal.classList.add("hidden");
-      });
-
-      // Render Functions
-      function renderSemesterLabels() {
-        activeSemBadge.textContent = `${activeSemester} Semester`;
-        heroSemPill.textContent = `Active: ${activeSemester} Semester`;
-        subjectsSemLabel.textContent = `${activeSemester} Semester`;
-        notesHubSemLabel.textContent = `${activeSemester} Semester`;
-        classNotesSemLabel.textContent = `${activeSemester} Semester`;
-        vipNotesSemLabel.textContent = `${activeSemester} Semester`;
-        routineSemLabel.textContent = `${activeSemester} Semester`;
-
-        const semData = appData.semesters[activeSemester] || { subjects: [], classNotes: [], vipSubjectNotes: [], routine: [] };
-        const names = semData.subjects.slice(0, 5).map((s) => s.title).join(", ");
-        btnSubHint.textContent = names || `Subjects for ${activeSemester} Semester`;
-        classNoteCountHint.textContent = `${semData.classNotes.length} Class Notes (Image / PDF)`;
-        vipNoteCountHint.textContent = `${semData.vipSubjectNotes.length} VIP Notes (Image / PDF)`;
-      }
-
-      function renderSubjects() {
-        const semData = appData.semesters[activeSemester] || { subjects: [] };
-        subjectsContainer.innerHTML = "";
-
-        if (semData.subjects.length === 0) {
-          subjectsContainer.innerHTML = `<p style="color:#475569;">No subjects added for ${activeSemester} Semester yet.</p>`;
-          return;
-        }
-
-        semData.subjects.forEach((sub) => {
-          const card = document.createElement("article");
-          card.className = "subject-card";
-          const topicsText = sub.topics || "";
-          const previewText = topicsText.length > 150 ? topicsText.slice(0, 150) + "..." : topicsText;
-
-          card.innerHTML = `
-            <div>
-              <h3 class="subject-title">${escapeHtml(sub.title)}</h3>
-              <div class="badge-row">
-                <span class="subject-code">${escapeHtml(sub.code || "CSE")}</span>
-              </div>
-              <div class="note-box">${escapeHtml(previewText || "No topics listed.")}</div>
-            </div>
-            <div class="subject-actions">
-              <button type="button" class="btn-blue read-note-btn">Read Full Topics</button>
-            </div>
-          `;
-
-          card.querySelector(".read-note-btn").addEventListener("click", () => {
-            noteModalTitle.textContent = sub.title;
-            noteModalCode.textContent = `${sub.code || ""} • ${activeSemester} Semester`;
-            noteModalBody.textContent = topicsText || "No topics listed.";
-            noteModal.classList.remove("hidden");
-          });
-
-          subjectsContainer.appendChild(card);
-        });
-      }
-
-      function renderNotesCollection(container, list, emptyLabel) {
-        container.innerHTML = "";
-        if (!list || list.length === 0) {
-          container.innerHTML = `<p style="color:#475569;">${escapeHtml(emptyLabel)}</p>`;
-          return;
-        }
-
-        list.forEach((item) => {
-          const card = document.createElement("article");
-          card.className = "subject-card";
-          const topicsText = item.topics || "";
-          const previewText = topicsText.length > 150 ? topicsText.slice(0, 150) + "..." : topicsText;
-          const fileUrl = (item.fileUrl || "").trim();
-          const treatAsPdf = fileUrl && (item.noteType === "pdf" || isPdfPath(fileUrl)) && !isImagePath(fileUrl);
-          const treatAsImage = fileUrl && (isImagePath(fileUrl) || (item.noteType === "image" && !isPdfPath(fileUrl)));
-
-          let mediaHtml = "";
-          let fileActionsHtml = "";
-
-          if (treatAsImage) {
-            mediaHtml = `
-              <div class="note-card-image-wrap" role="button" tabindex="0" title="Tap to open full image">
-                <img
-                  class="note-card-image"
-                  src="${escapeAttr(fileUrl)}"
-                  alt="${escapeAttr(item.title)} image"
-                  loading="lazy"
-                />
-                <div class="note-card-image-caption">Tap image to view full size</div>
-              </div>
-            `;
-            fileActionsHtml = `<button type="button" class="btn-outline view-img-btn">View Image</button>`;
-          } else if (fileUrl) {
-            mediaHtml = `
-              <div class="pdf-card-box">
-                <span>📄 PDF Document Attached</span>
-                <span>${escapeHtml(fileUrl.split("/").pop())}</span>
-              </div>
-            `;
-            fileActionsHtml = `
-              <a class="btn-blue" href="${escapeAttr(fileUrl)}" target="_blank" rel="noopener">Open PDF</a>
-              <button type="button" class="btn-outline view-pdf-btn">Preview PDF</button>
-            `;
-          }
-
-          const badgeType = treatAsPdf || item.noteType === "pdf" ? "pdf" : "image";
-
-          card.innerHTML = `
-            <div>
-              <h3 class="subject-title">${escapeHtml(item.title)}</h3>
-              <div class="badge-row">
-                <span class="subject-code">${escapeHtml(item.subject || "CSE")}</span>
-                <span class="type-badge ${badgeType}">${escapeHtml(badgeType.toUpperCase())}</span>
-              </div>
-              <div class="note-box">${escapeHtml(previewText || "No description provided.")}</div>
-              ${mediaHtml}
-            </div>
-            <div class="subject-actions">
-              <button type="button" class="btn-outline read-note-btn">Read Details</button>
-              ${fileActionsHtml}
-            </div>
-          `;
-
-          card.querySelector(".read-note-btn").addEventListener("click", () => {
-            noteModalTitle.textContent = item.title;
-            noteModalCode.textContent = `${item.subject || ""} • ${activeSemester} Semester`;
-            noteModalBody.textContent = topicsText || "No description provided.";
-            noteModal.classList.remove("hidden");
-          });
-
-          if (treatAsImage) {
-            const imgWrap = card.querySelector(".note-card-image-wrap");
-            const viewImgBtn = card.querySelector(".view-img-btn");
-            const openHandler = () => openImageModal(fileUrl, item.title);
-            imgWrap.addEventListener("click", openHandler);
-            imgWrap.addEventListener("keydown", (ev) => {
-              if (ev.key === "Enter" || ev.key === " ") {
-                ev.preventDefault();
-                openHandler();
-              }
-            });
-            if (viewImgBtn) viewImgBtn.addEventListener("click", openHandler);
-          } else if (fileUrl) {
-            const viewPdfBtn = card.querySelector(".view-pdf-btn");
-            if (viewPdfBtn) {
-              viewPdfBtn.addEventListener("click", () => openPdfModal(fileUrl, item.title));
-            }
-          }
-
-          container.appendChild(card);
-        });
-      }
-
-      function renderNotesViews() {
-        const semData = appData.semesters[activeSemester] || { classNotes: [], vipSubjectNotes: [] };
-        renderNotesCollection(
-          classNotesContainer,
-          semData.classNotes,
-          `No Class Notes added for ${activeSemester} Semester yet.`
-        );
-        renderNotesCollection(
-          vipNotesContainer,
-          semData.vipSubjectNotes,
-          `No VIP Subject Notes added for ${activeSemester} Semester yet.`
-        );
-      }
-
-      function renderSemesterSelector() {
-        semesterGrid.innerHTML = "";
-        SEMESTERS.forEach((sem) => {
-          const data = appData.semesters[sem] || { subjects: [], classNotes: [], vipSubjectNotes: [], routine: [] };
-          const totalNotes = (data.classNotes ? data.classNotes.length : 0) + (data.vipSubjectNotes ? data.vipSubjectNotes.length : 0);
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = `sem-card ${sem === activeSemester ? "active" : ""}`;
-          btn.innerHTML = `
-            <div class="sem-card-title">${sem} Semester</div>
-            <div class="sem-card-meta">${data.subjects.length} Subjects • ${totalNotes} Notes</div>
-          `;
-          btn.addEventListener("click", () => {
-            activeSemester = sem;
-            localStorage.setItem(STORAGE_ACTIVE_SEM, activeSemester);
-            adminSemSelect.value = activeSemester;
-            cancelSubjectEdit();
-            cancelNoteEdit();
-            renderAll();
-            showToast(`Switched to ${sem} Semester`);
-          });
-          semesterGrid.appendChild(btn);
-        });
-      }
-
-      function renderRoutine() {
-        const semData = appData.semesters[activeSemester] || { routine: [] };
-        routineTableBody.innerHTML = "";
-
-        if (semData.routine.length === 0) {
-          routineTableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b;">No class routine scheduled for ${activeSemester} Semester.</td></tr>`;
-          return;
-        }
-
-        semData.routine.forEach((slot) => {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td><strong>${escapeHtml(slot.day)}</strong></td>
-            <td>${escapeHtml(slot.time)}</td>
-            <td style="color:#1d4ed8; font-weight:700;">${escapeHtml(slot.subject)}</td>
-            <td>${escapeHtml(slot.room)}</td>
-            <td>${escapeHtml(slot.instructor)}</td>
-          `;
-          routineTableBody.appendChild(tr);
-        });
-      }
-
-      function populateAdminSemSelect() {
-        const prev = adminSemSelect.value || activeSemester;
-        adminSemSelect.innerHTML = "";
-        SEMESTERS.forEach((sem) => {
-          const opt = document.createElement("option");
-          opt.value = sem;
-          opt.textContent = `${sem} Semester`;
-          adminSemSelect.appendChild(opt);
-        });
-        adminSemSelect.value = SEMESTERS.includes(prev) ? prev : activeSemester;
-      }
-
-      function renderAdminSubjectSuggestions() {
-        const sem = adminSemSelect.value || activeSemester;
-        const semData = appData.semesters[sem] || { subjects: [] };
-        semesterSubjectSuggestions.innerHTML = "";
-        semData.subjects.forEach((sub) => {
-          const opt = document.createElement("option");
-          opt.value = sub.title;
-          semesterSubjectSuggestions.appendChild(opt);
-        });
-      }
-
-      // Edit Helpers for Subjects
-      function startSubjectEdit(sub) {
-        editingSubjectId = sub.id;
-        subCodeInput.value = sub.code || "";
-        subTitleInput.value = sub.title || "";
-        subTopicsInput.value = sub.topics || "";
-        subjectEditLabel.textContent = `Editing Subject: ${sub.title}`;
-        subjectEditBanner.classList.remove("hidden");
-        saveSubjectBtn.textContent = "Update Subject";
-        subTitleInput.focus();
-      }
-
-      function cancelSubjectEdit() {
-        editingSubjectId = null;
-        subjectEditBanner.classList.add("hidden");
-        saveSubjectBtn.textContent = "+ Save Subject";
-        addSubjectForm.reset();
-      }
-
-      cancelSubjectEditBtn.addEventListener("click", cancelSubjectEdit);
-
-      // Edit Helpers for Class Notes & VIP Subject Notes
-      function startNoteEdit(item, categoryKey) {
-        editingNoteId = item.id;
-        editingNoteOriginalCategory = categoryKey;
-
-        noteCategoryInput.value = categoryKey;
-        noteTitleInput.value = item.title || "";
-        noteSubjectInput.value = item.subject || "";
-        noteTopicsInput.value = item.topics || "";
-        noteTypeInput.value = item.noteType === "pdf" ? "pdf" : "image";
-        noteFileUrlInput.value = item.fileUrl || "";
-
-        clearSelectedFile(true);
-        noteEditLabel.textContent = `Editing: ${item.title}`;
-        noteEditBanner.classList.remove("hidden");
-        saveNoteBtn.textContent = "Update Note";
-        noteTitleInput.focus();
-      }
-
-      function cancelNoteEdit() {
-        editingNoteId = null;
-        editingNoteOriginalCategory = null;
-        noteEditBanner.classList.add("hidden");
-        saveNoteBtn.textContent = "+ Save Note";
-        addNoteForm.reset();
-        clearSelectedFile(false);
-      }
-
-      cancelNoteEditBtn.addEventListener("click", cancelNoteEdit);
-
-      function renderAdminNotesList(container, list, categoryKey) {
-        container.innerHTML = "";
-        if (!list || list.length === 0) {
-          container.innerHTML = `<p style="font-size:0.8rem; color:#64748b;">No entries yet.</p>`;
-          return;
-        }
-        list.forEach((item, idx) => {
-          const row = document.createElement("div");
-          row.className = "admin-item";
-          row.innerHTML = `
-            <span>
-              <strong style="color:#1d4ed8;">${escapeHtml(item.title)}</strong>
-              <span style="color:#475569;"> • ${escapeHtml(item.subject || "General")} (${escapeHtml((item.noteType || "image").toUpperCase())})</span>
-            </span>
-            <div class="admin-item-actions">
-              <button type="button" class="btn-edit-sm">Edit</button>
-              <button type="button" class="btn-danger-sm">Delete</button>
-            </div>
-          `;
-          row.querySelector(".btn-edit-sm").addEventListener("click", () => {
-            startNoteEdit(item, categoryKey);
-          });
-          row.querySelector(".btn-danger-sm").addEventListener("click", () => {
-            list.splice(idx, 1);
-            if (editingNoteId === item.id) cancelNoteEdit();
-            saveLocalEdits();
-            renderAll();
-            showToast("Note removed.");
-          });
-          container.appendChild(row);
-        });
-      }
-
-      function renderAdminLists() {
-        const sem = adminSemSelect.value || activeSemester;
-        const semData = appData.semesters[sem];
-
-        renderAdminSubjectSuggestions();
-
-        adminSubjectList.innerHTML = "";
-        if (semData.subjects.length === 0) {
-          adminSubjectList.innerHTML = `<p style="font-size:0.8rem; color:#64748b;">No subjects yet.</p>`;
-        } else {
-          semData.subjects.forEach((sub, idx) => {
-            const item = document.createElement("div");
-            item.className = "admin-item";
-            item.innerHTML = `
-              <span><strong style="color:#1d4ed8;">${escapeHtml(sub.title)}</strong> (${escapeHtml(sub.code || "")})</span>
-              <div class="admin-item-actions">
-                <button type="button" class="btn-edit-sm">Edit</button>
-                <button type="button" class="btn-danger-sm">Delete</button>
-              </div>
-            `;
-            item.querySelector(".btn-edit-sm").addEventListener("click", () => {
-              startSubjectEdit(sub);
-            });
-            item.querySelector(".btn-danger-sm").addEventListener("click", () => {
-              semData.subjects.splice(idx, 1);
-              if (editingSubjectId === sub.id) cancelSubjectEdit();
-              saveLocalEdits();
-              renderAll();
-              showToast("Subject removed.");
-            });
-            adminSubjectList.appendChild(item);
-          });
-        }
-
-        renderAdminNotesList(adminClassNotesList, semData.classNotes, "classNotes");
-        renderAdminNotesList(adminVipNotesList, semData.vipSubjectNotes, "vipSubjectNotes");
-
-        adminRoutineList.innerHTML = "";
-        if (semData.routine.length === 0) {
-          adminRoutineList.innerHTML = `<p style="font-size:0.8rem; color:#64748b;">No routine slots yet.</p>`;
-        } else {
-          semData.routine.forEach((slot, idx) => {
-            const item = document.createElement("div");
-            item.className = "admin-item";
-            item.innerHTML = `
-              <span><strong>${escapeHtml(slot.day)}</strong> • ${escapeHtml(slot.time)} • ${escapeHtml(slot.subject)}</span>
-              <button type="button" class="btn-danger-sm">Delete</button>
-            `;
-            item.querySelector("button").addEventListener("click", () => {
-              semData.routine.splice(idx, 1);
-              saveLocalEdits();
-              renderAll();
-              showToast("Routine entry removed.");
-            });
-            adminRoutineList.appendChild(item);
-          });
-        }
-      }
-
-      function renderAll() {
-        renderSemesterLabels();
-        renderSubjects();
-        renderNotesViews();
-        renderSemesterSelector();
-        renderRoutine();
-        if (!adminSemSelect.options.length) populateAdminSemSelect();
-        renderAdminLists();
-      }
-
-      adminSemSelect.addEventListener("change", () => {
-        cancelSubjectEdit();
-        cancelNoteEdit();
-        renderAdminLists();
-      });
-
-      // GitHub Token Management (stored ONLY in localStorage under "nikkon_gh_token")
-      function loadGhTokenInput() {
-        ghTokenInput.value = localStorage.getItem(STORAGE_GH_TOKEN) || "";
-      }
-
-      saveGhTokenBtn.addEventListener("click", () => {
-        const token = ghTokenInput.value.trim();
-        if (!token) {
-          showToast("Please enter a token first.");
-          return;
-        }
-        localStorage.setItem(STORAGE_GH_TOKEN, token);
-        showToast("GitHub token saved in localStorage.");
-      });
-
-      ghTokenInput.addEventListener("change", () => {
-        const token = ghTokenInput.value.trim();
-        if (token) {
-          localStorage.setItem(STORAGE_GH_TOKEN, token);
-        }
-      });
-
-      clearGhTokenBtn.addEventListener("click", () => {
-        localStorage.removeItem(STORAGE_GH_TOKEN);
-        ghTokenInput.value = "";
-        showToast("GitHub token cleared from localStorage.");
-      });
-
-      // Immediate File Reading & Sanitized Path Handling (Images + PDFs)
-      function setUploadStatus(text, type) {
-        if (!text) {
-          uploadStatusText.classList.add("hidden");
-          uploadStatusText.textContent = "";
-          uploadStatusText.className = "upload-status hidden";
-          return;
-        }
-        uploadStatusText.textContent = text;
-        uploadStatusText.className = `upload-status ${type || ""}`.trim();
-      }
-
-      function detectExtension(file, forcedType) {
-        const mimeMap = {
-          "image/jpeg": ".jpg",
-          "image/jpg": ".jpg",
-          "image/png": ".png",
-          "image/webp": ".webp",
-          "image/gif": ".gif",
-          "application/pdf": ".pdf"
+    function renderSemesters() {
+      document.getElementById("semBadge").textContent = state.semester;
+      const box = document.getElementById("semesterButtons");
+      box.innerHTML = "";
+      SEMESTERS.forEach((sem) => {
+        const b = document.createElement("button");
+        b.className = `btn ${sem === state.semester ? "" : "ghost"}`;
+        b.textContent = sem;
+        b.onclick = () => {
+          state.semester = sem;
+          renderAll();
+          switchView("subjects");
         };
-        const rawName = String(file && file.name ? file.name : "").trim().toLowerCase();
-        const dotIdx = rawName.lastIndexOf(".");
-        const rawExt = dotIdx > 0 ? rawName.slice(dotIdx).replace(/[^a-z0-9.]/g, "") : "";
-        if (VALID_ALL_EXTS.includes(rawExt)) return rawExt;
+        box.appendChild(b);
+      });
 
-        const mime = String(file && file.type ? file.type : "").toLowerCase();
-        if (mimeMap[mime]) return mimeMap[mime];
+      ["subSem", "noteSem"].forEach((id) => {
+        const sel = document.getElementById(id);
+        sel.innerHTML = SEMESTERS.map((s) => `<option value="${s}">${s}</option>`).join("");
+        sel.value = state.semester;
+      });
+    }
 
-        return forcedType === "pdf" ? ".pdf" : ".jpg";
+    function renderSubjects() {
+      const wrap = document.getElementById("subjectsList");
+      const list = state.subjects.filter((s) => !s.semester || s.semester === state.semester);
+      if (!list.length) {
+        wrap.innerHTML = "<p>No subjects for this semester yet.</p>";
+        return;
       }
+      wrap.innerHTML = list.map((s) => `
+        <div class="item">
+          <strong>${s.code || ""} · ${s.name || ""}</strong>
+          <div style="color:var(--muted);margin-top:4px;">${s.topics || ""}</div>
+        </div>
+      `).join("");
+    }
 
-      function sanitizeFilename(file, forcedType) {
-        const rawName = String(file && file.name ? file.name : "note-file").trim().toLowerCase();
-        const dotIdx = rawName.lastIndexOf(".");
-        let base = dotIdx > 0 ? rawName.slice(0, dotIdx) : rawName;
-        base = base
-          .replace(/[^a-z0-9_-]+/g, "-")
-          .replace(/-+/g, "-")
-          .replace(/^-|-$/g, "") || "note-file";
+    function renderNoteCard(n, showAdminActions, category) {
+      const isPdf = n.type === "pdf" || (n.path || "").toLowerCase().endsWith(".pdf");
+      const mediaHtml = isPdf
+        ? `<p><a href="${n.path}" target="_blank" rel="noopener">Open PDF</a></p>`
+        : `<img class="note-img" src="${n.path}" alt="${n.title || "Note"}" loading="lazy" />`;
+      const actions = showAdminActions
+        ? `<div class="row" style="margin-top:8px;">
+             <button class="btn" onclick="editNote('${category}','${n.id}')">Edit</button>
+             <button class="btn danger" onclick="deleteNote('${category}','${n.id}')">Delete</button>
+           </div>`
+        : "";
+      return `
+        <div class="item">
+          <strong>${n.title || "Untitled"}</strong>
+          <div style="font-size:12px;color:var(--muted);">${n.semester || state.semester} · ${isPdf ? "PDF" : "IMAGE"}</div>
+          ${n.path ? mediaHtml : ""}
+          ${actions}
+        </div>
+      `;
+    }
 
-        const ext = detectExtension(file, forcedType);
-        return `${base}${ext}`;
+    function renderNotes() {
+      const tab = state.activeNoteTab;
+      document.getElementById("subTabClass").className = `btn ${tab === "classNotes" ? "" : "ghost"}`;
+      document.getElementById("subTabVip").className = `btn ${tab === "vipSubjectNotes" ? "" : "ghost"}`;
+      const items = (state[tab] || []).filter((n) => !n.semester || n.semester === state.semester);
+      document.getElementById("notesList").innerHTML = items.length
+        ? items.map((n) => renderNoteCard(n, false, tab)).join("")
+        : "<p>No entries yet.</p>";
+
+      document.getElementById("adminClassNotes").innerHTML = state.classNotes.length
+        ? state.classNotes.map((n) => renderNoteCard(n, true, "classNotes")).join("")
+        : "<p>No entries yet.</p>";
+      document.getElementById("adminVipNotes").innerHTML = state.vipSubjectNotes.length
+        ? state.vipSubjectNotes.map((n) => renderNoteCard(n, true, "vipSubjectNotes")).join("")
+        : "<p>No entries yet.</p>";
+    }
+
+    function renderRoutine() {
+      const body = document.getElementById("routineBody");
+      body.innerHTML = state.routine.length
+        ? state.routine.map((r) => `<tr><td>${r.day}</td><td>${r.time}</td><td>${r.subject}</td><td>${r.room}</td></tr>`).join("")
+        : `<tr><td colspan="4">No routine rows yet.</td></tr>`;
+    }
+
+    function renderAll() {
+      renderSemesters();
+      renderSubjects();
+      renderNotes();
+      renderRoutine();
+    }
+
+    window.editNote = function(category, id) {
+      const n = (state[category] || []).find((x) => x.id === id);
+      if (!n) return;
+      document.getElementById("noteEditId").value = n.id;
+      document.getElementById("noteCategory").value = category;
+      document.getElementById("noteSem").value = n.semester || state.semester;
+      document.getElementById("noteTitle").value = n.title || "";
+      document.getElementById("noteType").value = n.type || "image";
+      document.getElementById("notePath").value = n.path || "";
+      switchView("admin");
+    };
+
+    window.deleteNote = function(category, id) {
+      state[category] = (state[category] || []).filter((x) => x.id !== id);
+      renderNotes();
+    };
+
+    function bytesToBase64(bytes) {
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
       }
+      return btoa(binary);
+    }
 
-      function normalizeRepoPath(inputPath, fallbackFile, forcedType) {
-        let cleaned = String(inputPath || "")
-          .trim()
-          .replace(/\\/g, "/")
-          .replace(/^(\.\/)+/, "")
-          .replace(/^\/+/, "");
-
-        if (!cleaned) {
-          cleaned = `notes/${Date.now()}-${sanitizeFilename(fallbackFile, forcedType)}`;
-        } else {
-          if (!cleaned.startsWith("notes/")) {
-            cleaned = `notes/${cleaned.replace(/^notes\/+/, "")}`;
-          }
-          const lastSlash = cleaned.lastIndexOf("/");
-          const filePart = cleaned.slice(lastSlash + 1);
-          const dotIdx = filePart.lastIndexOf(".");
-          const currentExt = dotIdx > 0 ? filePart.slice(dotIdx).toLowerCase() : "";
-          if (!VALID_ALL_EXTS.includes(currentExt)) {
-            const stem = dotIdx > 0 ? filePart.slice(0, dotIdx) : filePart;
-            const validExt = detectExtension(fallbackFile, forcedType);
-            cleaned = `notes/${stem || Date.now()}${validExt}`;
-          }
-        }
-        return cleaned;
+    document.getElementById("pickFileBtn").onclick = () => document.getElementById("fileInput").click();
+    document.getElementById("fileInput").onchange = async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const msg = document.getElementById("uploadMsg");
+      msg.innerHTML = "";
+      try {
+        const buf = await file.arrayBuffer();
+        pickedFileBuffer = new Uint8Array(buf);
+        pickedFileName = file.name;
+        pickedFileMime = file.type || "";
+        const isPdf = file.name.toLowerCase().endsWith(".pdf") || pickedFileMime === "application/pdf";
+        document.getElementById("noteType").value = isPdf ? "pdf" : "image";
+        const path = `./notes/${Date.now()}-${sanitizeName(file.name)}`;
+        document.getElementById("notePath").value = path;
+        document.getElementById("filePreview").innerHTML = `
+          <div class="item">
+            <strong>${file.name}</strong> (${Math.round(file.size / 1024)} KB)<br/>
+            <small>Path: ${path}</small>
+          </div>
+        `;
+      } catch (err) {
+        msg.innerHTML = `<div class="alert err">File reading failed: ${err.message}</div>`;
       }
+    };
 
-      function arrayBufferToBase64(buffer) {
-        const bytes = new Uint8Array(buffer);
-        const chunkSize = 0x8000;
-        let binary = "";
-        for (let i = 0; i < bytes.length; i += chunkSize) {
-          const chunk = bytes.subarray(i, i + chunkSize);
-          binary += String.fromCharCode.apply(null, chunk);
-        }
-        return btoa(binary);
+    document.getElementById("clearFileBtn").onclick = () => {
+      pickedFileBuffer = null;
+      pickedFileName = "";
+      pickedFileMime = "";
+      document.getElementById("fileInput").value = "";
+      document.getElementById("filePreview").innerHTML = "";
+      document.getElementById("uploadMsg").innerHTML = "";
+    };
+
+    document.getElementById("uploadFileBtn").onclick = async () => {
+      const msg = document.getElementById("uploadMsg");
+      if (!pickedFileBuffer) {
+        msg.innerHTML = `<div class="alert err">Select an image or PDF first.</div>`;
+        return;
       }
+      if (!state.ghToken) {
+        msg.innerHTML = `<div class="alert err">Save GitHub Fine-grained PAT first.</div>`;
+        return;
+      }
+      const isPdf = document.getElementById("noteType").value === "pdf";
+      const path = normalizePath(document.getElementById("notePath").value, isPdf).replace(/^\.\//, "");
+      const apiUrl = `https://api.github.com/repos/${state.ghOwner}/${state.ghRepo}/contents/${path}`;
 
-      async function fileToBase64(file) {
-        if (!file) throw new Error("No file selected.");
-        if (file.size === 0) throw new Error("Selected file is empty (0 bytes).");
-
-        if (typeof file.arrayBuffer === "function") {
-          try {
-            const buffer = await file.arrayBuffer();
-            if (buffer && buffer.byteLength > 0) {
-              return arrayBufferToBase64(buffer);
-            }
-          } catch (abErr) {
-            console.warn("file.arrayBuffer() failed, trying FileReader fallback:", abErr);
-          }
-        }
-
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => {
-            try {
-              if (reader.result instanceof ArrayBuffer) {
-                resolve(arrayBufferToBase64(reader.result));
-                return;
-              }
-              const resultStr = String(reader.result || "");
-              const commaIdx = resultStr.indexOf(",");
-              if (commaIdx === -1) {
-                reject(new Error("FileReader returned invalid Base64 data."));
-                return;
-              }
-              resolve(resultStr.slice(commaIdx + 1));
-            } catch (convErr) {
-              reject(convErr);
-            }
-          };
-          reader.onerror = () => {
-            const detail = reader.error && reader.error.message ? reader.error.message : "Could not read file.";
-            reject(new Error(`File reading failed (${detail})`));
-          };
-          try {
-            if (typeof reader.readAsArrayBuffer === "function") {
-              reader.readAsArrayBuffer(file);
-            } else {
-              reader.readAsDataURL(file);
-            }
-          } catch (readErr) {
-            reject(readErr);
-          }
+      try {
+        let sha;
+        const headRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(state.ghBranch)}`, {
+          headers: { Authorization: `Bearer ${state.ghToken}` }
         });
-      }
-
-      function clearSelectedFile(keepPathInput) {
-        selectedFileObj = null;
-        selectedFileBase64 = null;
-        if (selectedFilePreviewUrl) {
-          URL.revokeObjectURL(selectedFilePreviewUrl);
-          selectedFilePreviewUrl = null;
-        }
-        noteFileInput.value = "";
-        imagePreviewThumb.removeAttribute("src");
-        imagePreviewThumb.classList.add("hidden");
-        pdfPreviewBadge.classList.add("hidden");
-        filePreviewWrap.classList.add("hidden");
-        uploadGithubBtn.classList.add("hidden");
-        clearNoteFileBtn.classList.add("hidden");
-        if (!keepPathInput) {
-          noteFileUrlInput.value = "";
-        }
-        setUploadStatus("", "");
-      }
-
-      addNoteFileBtn.addEventListener("click", () => {
-        noteFileInput.click();
-      });
-
-      clearNoteFileBtn.addEventListener("click", () => {
-        clearSelectedFile(false);
-      });
-
-      // Read file IMMEDIATELY inside the change handler to prevent Android URI expiration
-      noteFileInput.addEventListener("change", async () => {
-        const file = noteFileInput.files && noteFileInput.files[0];
-        if (!file) return;
-
-        const mime = String(file.type || "").toLowerCase();
-        const isPdf = mime === "application/pdf" || isPdfPath(file.name);
-        const isImg = mime.startsWith("image/") || isImagePath(file.name);
-
-        if (!isPdf && !isImg) {
-          setUploadStatus("Please select an image (.jpg, .png, .webp, .gif) or .pdf file.", "error");
-          noteFileInput.value = "";
-          return;
+        if (headRes.ok) {
+          const existing = await headRes.json();
+          sha = existing.sha;
         }
 
-        if (selectedFilePreviewUrl) {
-          URL.revokeObjectURL(selectedFilePreviewUrl);
-          selectedFilePreviewUrl = null;
-        }
-
-        selectedFileObj = file;
-        selectedFileBase64 = null;
-
-        const detectedType = isPdf ? "pdf" : "image";
-        noteTypeInput.value = detectedType;
-
-        const safeFileName = `${Date.now()}-${sanitizeFilename(file, detectedType)}`;
-        const generatedPath = `./notes/${safeFileName}`;
-        noteFileUrlInput.value = generatedPath;
-
-        filePreviewName.textContent = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
-        filePreviewPath.textContent = `Path: ${generatedPath}`;
-        filePreviewWrap.classList.remove("hidden");
-        clearNoteFileBtn.classList.remove("hidden");
-        uploadGithubBtn.classList.add("hidden");
-
-        if (isPdf) {
-          imagePreviewThumb.classList.add("hidden");
-          pdfPreviewBadge.classList.remove("hidden");
-        } else {
-          pdfPreviewBadge.classList.add("hidden");
-          selectedFilePreviewUrl = URL.createObjectURL(file);
-          imagePreviewThumb.src = selectedFilePreviewUrl;
-          imagePreviewThumb.classList.remove("hidden");
-        }
-
-        setUploadStatus("Buffering file into memory...", "loading");
-
-        try {
-          selectedFileBase64 = await fileToBase64(file);
-          uploadGithubBtn.classList.remove("hidden");
-          setUploadStatus(`Ready to upload ${detectedType.toUpperCase()} to GitHub (notes/).`, "");
-        } catch (err) {
-          selectedFileBase64 = null;
-          setUploadStatus(`File read error: ${err && err.message ? err.message : String(err)}`, "error");
-        }
-      });
-
-      async function githubPutFile(apiUrl, token, payload) {
-        const response = await fetch(apiUrl, {
+        const putRes = await fetch(apiUrl, {
           method: "PUT",
           headers: {
-            "Accept": "application/vnd.github+json",
-            "Authorization": `Bearer ${token}`,
-            "Content-Type": "application/json",
-            "X-GitHub-Api-Version": "2022-11-28"
+            Authorization: `Bearer ${state.ghToken}`,
+            "Content-Type": "application/json"
           },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            message: `Upload note ${path}`,
+            content: bytesToBase64(pickedFileBuffer),
+            branch: state.ghBranch,
+            ...(sha ? { sha } : {})
+          })
         });
-        const data = await response.json().catch(() => ({}));
-        return { response, data };
+        if (!putRes.ok) {
+          const errBody = await putRes.text();
+          throw new Error(`HTTP ${putRes.status}: ${errBody}`);
+        }
+        document.getElementById("notePath").value = `./${path}`;
+        msg.innerHTML = `<div class="alert ok">Uploaded to ${path}</div>`;
+      } catch (err) {
+        msg.innerHTML = `<div class="alert err">Upload failed: ${err.message}</div>`;
       }
+    };
 
-      uploadGithubBtn.addEventListener("click", async () => {
-        const activeFile = selectedFileObj || (noteFileInput.files && noteFileInput.files[0]);
-        if (!selectedFileBase64 && !activeFile) {
-          setUploadStatus("Please select an image or PDF file first.", "error");
-          return;
-        }
+    document.getElementById("saveSubBtn").onclick = () => {
+      const id = document.getElementById("subEditId").value || `sub-${Date.now()}`;
+      const entry = {
+        id,
+        semester: document.getElementById("subSem").value,
+        code: document.getElementById("subCode").value.trim(),
+        name: document.getElementById("subName").value.trim(),
+        topics: document.getElementById("subTopics").value.trim()
+      };
+      const idx = state.subjects.findIndex((s) => s.id === id);
+      if (idx >= 0) state.subjects[idx] = entry;
+      else state.subjects.push(entry);
+      renderSubjects();
+      alert("Subject saved.");
+    };
 
-        const typedToken = ghTokenInput.value.trim();
-        if (typedToken) {
-          localStorage.setItem(STORAGE_GH_TOKEN, typedToken);
-        }
-        const token = (localStorage.getItem(STORAGE_GH_TOKEN) || "").trim();
-        if (!token) {
-          document.getElementById("ghSettingsDetails").open = true;
-          setUploadStatus("Missing GitHub token. Enter your Fine-grained PAT in GitHub Upload Settings.", "error");
-          ghTokenInput.focus();
-          return;
-        }
+    document.getElementById("resetSubBtn").onclick = () => {
+      ["subEditId", "subCode", "subName", "subTopics"].forEach((id) => (document.getElementById(id).value = ""));
+    };
 
-        const noteType = noteTypeInput.value === "pdf" ? "pdf" : "image";
-        const repoPath = normalizeRepoPath(noteFileUrlInput.value, activeFile, noteType);
-        noteFileUrlInput.value = `./${repoPath}`;
-        filePreviewPath.textContent = `Path: ./${repoPath}`;
+    document.getElementById("saveNoteBtn").onclick = () => {
+      const cat = document.getElementById("noteCategory").value;
+      const id = document.getElementById("noteEditId").value || `note-${Date.now()}`;
+      const type = document.getElementById("noteType").value;
+      const entry = {
+        id,
+        semester: document.getElementById("noteSem").value,
+        title: document.getElementById("noteTitle").value.trim() || "Untitled Note",
+        type,
+        path: normalizePath(document.getElementById("notePath").value, type === "pdf")
+      };
+      const idx = state[cat].findIndex((n) => n.id === id);
+      if (idx >= 0) state[cat][idx] = entry;
+      else state[cat].push(entry);
+      renderNotes();
+      alert("Note saved.");
+    };
 
-        const encodedPath = repoPath
-          .split("/")
-          .filter(Boolean)
-          .map((seg) => encodeURIComponent(seg))
-          .join("/");
+    document.getElementById("resetNoteBtn").onclick = () => {
+      ["noteEditId", "noteTitle", "notePath"].forEach((id) => (document.getElementById(id).value = ""));
+      document.getElementById("noteType").value = "image";
+    };
 
-        const apiUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/${encodedPath}`;
+    document.getElementById("saveGhBtn").onclick = () => {
+      state.ghOwner = document.getElementById("ghOwner").value.trim();
+      state.ghRepo = document.getElementById("ghRepo").value.trim();
+      state.ghBranch = document.getElementById("ghBranch").value.trim() || "main";
+      state.ghToken = document.getElementById("ghToken").value.trim();
+      localStorage.setItem("nikkon_gh_owner", state.ghOwner);
+      localStorage.setItem("nikkon_gh_repo", state.ghRepo);
+      localStorage.setItem("nikkon_gh_branch", state.ghBranch);
+      localStorage.setItem("nikkon_gh_token", state.ghToken);
+      alert("GitHub settings saved.");
+    };
 
-        uploadGithubBtn.disabled = true;
-        setUploadStatus("Uploading...", "loading");
+    document.getElementById("clearGhBtn").onclick = () => {
+      state.ghToken = "";
+      localStorage.removeItem("nikkon_gh_token");
+      document.getElementById("ghToken").value = "";
+    };
 
-        try {
-          const base64Content = selectedFileBase64 || (await fileToBase64(activeFile));
+    document.getElementById("downloadJsonBtn").onclick = () => {
+      const payload = JSON.stringify({
+        semester: state.semester,
+        subjects: state.subjects,
+        classNotes: state.classNotes,
+        vipSubjectNotes: state.vipSubjectNotes,
+        routine: state.routine
+      }, null, 2);
+      const blob = new Blob([payload], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "data.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
 
-          let { response, data } = await githubPutFile(apiUrl, token, {
-            message: `Upload note file ${repoPath}`,
-            content: base64Content,
-            branch: GITHUB_BRANCH
-          });
+    document.getElementById("reloadJsonBtn").onclick = () => loadSharedDataJson(true);
 
-          if (!response.ok && (response.status === 409 || response.status === 422)) {
-            const checkResp = await fetch(`${apiUrl}?ref=${encodeURIComponent(GITHUB_BRANCH)}`, {
-              method: "GET",
-              headers: {
-                "Accept": "application/vnd.github+json",
-                "Authorization": `Bearer ${token}`,
-                "X-GitHub-Api-Version": "2022-11-28"
-              }
-            });
-            const existingData = await checkResp.json().catch(() => ({}));
-
-            if (checkResp.ok && existingData && existingData.sha) {
-              const retry = await githubPutFile(apiUrl, token, {
-                message: `Update note file ${repoPath}`,
-                content: base64Content,
-                branch: GITHUB_BRANCH,
-                sha: existingData.sha
-              });
-              response = retry.response;
-              data = retry.data;
-            } else {
-              const baseMsg = data && data.message ? data.message : response.statusText || "Conflict / Unprocessable Entity";
-              throw new Error(`HTTP ${response.status}: File conflict at ${repoPath} (${baseMsg})`);
-            }
-          }
-
-          if (!response.ok) {
-            const errMsg = data && data.message ? data.message : response.statusText || "Request failed";
-            throw new Error(`HTTP ${response.status}: ${errMsg}`);
-          }
-
-          setUploadStatus(`Uploaded successfully to ${repoPath}`, "success");
-          showToast("File uploaded to GitHub!");
-        } catch (err) {
-          const message = err && err.message ? err.message : String(err);
-          setUploadStatus(`Upload failed: ${message}`, "error");
-        } finally {
-          uploadGithubBtn.disabled = false;
-        }
-      });
-
-      // Control Panel Form Submissions
-      addSubjectForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const sem = adminSemSelect.value;
-        const code = subCodeInput.value.trim();
-        const title = subTitleInput.value.trim();
-        const topics = subTopicsInput.value.trim();
-
-        if (!title || !topics) return;
-
-        const list = appData.semesters[sem].subjects;
-        if (editingSubjectId) {
-          const target = list.find((s) => s.id === editingSubjectId);
-          if (target) {
-            target.code = code;
-            target.title = title;
-            target.topics = topics;
-            showToast(`Updated "${title}" in ${sem} Semester.`);
-          }
-          cancelSubjectEdit();
-        } else {
-          list.push({
-            id: `${sem}-sub-${Date.now()}`,
-            code,
-            title,
-            topics
-          });
-          e.target.reset();
-          showToast(`Saved "${title}" to ${sem} Semester.`);
-        }
-
-        saveLocalEdits();
-        renderAll();
-      });
-
-      addNoteForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const sem = adminSemSelect.value;
-        const categoryKey = noteCategoryInput.value === "vipSubjectNotes" ? "vipSubjectNotes" : "classNotes";
-        const title = noteTitleInput.value.trim();
-        const subject = noteSubjectInput.value.trim() || "General";
-        const topics = noteTopicsInput.value.trim();
-        const noteType = noteTypeInput.value === "pdf" ? "pdf" : "image";
-        const fileUrl = noteFileUrlInput.value.trim();
-
-        if (!title || !topics) return;
-
-        const targetList = appData.semesters[sem][categoryKey];
-
-        if (editingNoteId) {
-          const sourceKey = editingNoteOriginalCategory || categoryKey;
-          const sourceList = appData.semesters[sem][sourceKey];
-          const existingIdx = sourceList.findIndex((n) => n.id === editingNoteId);
-
-          const updatedObj = {
-            id: editingNoteId,
-            title,
-            subject,
-            topics,
-            noteType,
-            fileUrl
-          };
-
-          if (existingIdx !== -1) {
-            if (sourceKey === categoryKey) {
-              sourceList[existingIdx] = updatedObj;
-            } else {
-              sourceList.splice(existingIdx, 1);
-              targetList.push(updatedObj);
-            }
-          } else {
-            targetList.push(updatedObj);
-          }
-
-          cancelNoteEdit();
-          showToast(`Updated "${title}" in ${sem} Semester.`);
-        } else {
-          targetList.push({
-            id: `${sem}-${categoryKey === "vipSubjectNotes" ? "vip" : "cn"}-${Date.now()}`,
-            title,
-            subject,
-            topics,
-            noteType,
-            fileUrl
-          });
-          e.target.reset();
-          clearSelectedFile(false);
-          showToast(`Saved "${title}" to ${sem} Semester.`);
-        }
-
-        saveLocalEdits();
-        renderAll();
-      });
-
-      document.getElementById("addRoutineForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const sem = adminSemSelect.value;
-        const day = document.getElementById("rtDayInput").value;
-        const time = document.getElementById("rtTimeInput").value.trim();
-        const subject = document.getElementById("rtSubInput").value.trim();
-        const room = document.getElementById("rtRoomInput").value.trim();
-        const instructor = document.getElementById("rtTeacherInput").value.trim();
-
-        if (!time || !subject) return;
-        appData.semesters[sem].routine.push({ day, time, subject, room, instructor });
-        saveLocalEdits();
-        e.target.reset();
-        renderAll();
-        showToast(`Added routine slot to ${sem} Semester.`);
-      });
-
-      // Download data.json (For GitHub)
-      document.getElementById("downloadJsonBtn").addEventListener("click", () => {
-        const exportObj = {
-          appName: "NiKKON",
-          updatedAt: new Date().toISOString().slice(0, 10),
-          semesters: appData.semesters
-        };
-        const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "data.json";
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast("Downloaded data.json for GitHub!");
-      });
-
-      document.getElementById("syncSharedBtn").addEventListener("click", async () => {
-        localStorage.removeItem(STORAGE_LOCAL_EDITS);
-        cancelSubjectEdit();
-        cancelNoteEdit();
-        await loadSharedData();
-        showToast("Reloaded shared data.json");
-      });
-
-      document.getElementById("resetLocalBtn").addEventListener("click", async () => {
-        localStorage.removeItem(STORAGE_LOCAL_EDITS);
-        cancelSubjectEdit();
-        cancelNoteEdit();
-        await loadSharedData();
-        showToast("Local edits cleared.");
-      });
-
-      // Helpers
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
+    document.getElementById("unlockBtn").onclick = () => {
+      const val = document.getElementById("pinInput").value.trim();
+      if (val === PIN_CODE) {
+        state.unlocked = true;
+        document.getElementById("pinGate").classList.add("hidden");
+        document.getElementById("adminPanel").classList.remove("hidden");
+        document.getElementById("ghOwner").value = state.ghOwner;
+        document.getElementById("ghRepo").value = state.ghRepo;
+        document.getElementById("ghBranch").value = state.ghBranch;
+        document.getElementById("ghToken").value = state.ghToken;
+      } else {
+        document.getElementById("pinMsg").innerHTML = `<div class="alert err">Wrong PIN</div>`;
       }
+    };
 
-      function escapeAttr(str) {
-        return escapeHtml(str);
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.onclick = () => switchView(btn.dataset.view);
+    });
+    document.getElementById("homeBtn").onclick = () => switchView("subjects");
+    document.getElementById("subTabClass").onclick = () => { state.activeNoteTab = "classNotes"; renderNotes(); };
+    document.getElementById("subTabVip").onclick = () => { state.activeNoteTab = "vipSubjectNotes"; renderNotes(); };
+
+    document.getElementById("logoTap").onclick = () => {
+      logoTaps += 1;
+      if (logoTaps >= 5) {
+        logoTaps = 0;
+        switchView("admin");
       }
+    };
 
-      // PWA Install Prompt
-      window.addEventListener("beforeinstallprompt", (e) => {
-        e.preventDefault();
-        deferredInstallPrompt = e;
-        installAppBtn.classList.remove("hidden");
+    function updateNetBadge() {
+      const badge = document.getElementById("netBadge");
+      badge.textContent = navigator.onLine ? "● Online" : "○ Offline";
+    }
+    window.addEventListener("online", updateNetBadge);
+    window.addEventListener("offline", updateNetBadge);
+    updateNetBadge();
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById("installBtn").classList.remove("hidden");
+    });
+
+    document.getElementById("installBtn").onclick = async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById("installBtn").classList.add("hidden");
+    };
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
       });
+    }
 
-      installAppBtn.addEventListener("click", async () => {
-        if (!deferredInstallPrompt) return;
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        installAppBtn.classList.add("hidden");
-      });
-
-      window.addEventListener("appinstalled", () => {
-        deferredInstallPrompt = null;
-        installAppBtn.classList.add("hidden");
-        showToast("NiKKON installed as Standalone App!");
-      });
-
-      // Register Service Worker with explicit scope ./
-      if ("serviceWorker" in navigator) {
-        window.addEventListener("load", () => {
-          navigator.serviceWorker
-            .register("./sw.js", { scope: "./" })
-            .then((registration) => {
-              if (registration && typeof registration.update === "function") {
-                registration.update().catch(() => {});
-              }
-            })
-            .catch((err) => {
-              console.warn("SW registration skipped:", err);
-            });
-        });
-      }
-
-      // Boot
-      populateAdminSemSelect();
-      loadGhTokenInput();
-      loadSharedData();
-    })();
+    renderAll();
+    loadSharedDataJson(false);
   </script>
 </body>
 </html>
